@@ -122,7 +122,8 @@ describe('User-agent length', function () {
 describe('Polynomial ReDoS', function () {
     var MAX_MS = 100;
     var cases = [
-        { desc : 'Archos device regex', ua : 'archos '.repeat(15) + '1'.repeat(395) }
+        { desc : 'Archos device regex', ua : 'archos '.repeat(15) + '1'.repeat(395) },
+        { desc : 'Naver InApp browser regex', ua : 'naver('.repeat(28) + '1.1'.repeat(110) }
     ];
 
     cases.forEach(function (test) {
