@@ -119,6 +119,21 @@ describe('User-agent length', function () {
     });
 });
 
+describe('Polynomial ReDoS', function () {
+    var MAX_MS = 100;
+    var cases = [
+        { desc : 'Archos device regex', ua : 'archos '.repeat(15) + '1'.repeat(395) }
+    ];
+
+    cases.forEach(function (test) {
+        it(test.desc + ' completes within ' + MAX_MS + 'ms', function () {
+            var start = Date.now();
+            UAParser(test.ua);
+            assert.ok(Date.now() - start < MAX_MS);
+        });
+    });
+});
+
 describe('Using Require.js', function () {
     it('should loaded automatically', function(done) {
         requirejs.config({
