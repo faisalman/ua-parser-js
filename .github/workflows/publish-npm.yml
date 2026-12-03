@@ -1,5 +1,7 @@
 name: "Publish: NPM"
 
+# Authenticates via npm trusted publishing (OIDC), no NPM_TOKEN needed.
+# Provenance is generated automatically.
 on:
  release:
    types: [published]
@@ -19,8 +21,8 @@ jobs:
        with:
          node-version: '22'
          registry-url: 'https://registry.npmjs.org'
+     # Trusted publishing requires npm >= 11.5.1
+     - run: npm install -g npm@11.16.0
      # Prebuilt files are committed, no dependencies needed to publish.
      # Explicit dist-tag prevents this branch from taking over `latest` (2.x).
      - run: npm publish --provenance --access public --tag legacy-0.7
-       env:
-         NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
