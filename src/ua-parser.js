@@ -1,5 +1,5 @@
 /////////////////////////////////////////////////////////////////////////////////
-/* UAParser.js v0.7.41
+/* UAParser.js v0.7.42
    Copyright © 2012-2025 Faisal Salman <f@faisalman.com>
    MIT License *//*
    Detect Browser, Engine, OS, CPU, and Device type/model from User-Agent data.
@@ -17,7 +17,7 @@
     /////////////
 
 
-    var LIBVERSION  = '0.7.41',
+    var LIBVERSION  = '0.7.42',
         EMPTY       = '',
         UNKNOWN     = '?',
         FUNC_TYPE   = 'function',
