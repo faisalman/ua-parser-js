@@ -18,7 +18,7 @@ JavaScript library to detect Browser, Engine, OS, CPU, and Device type/model fro
 * Demo      : https://uaparser.dev
 * Source    : https://github.com/faisalman/ua-parser-js
 * Documentation : 
-  * v1 : https://github.com/faisalman/ua-parser-js/tree/1.0.x#documentation
+  * v1 : https://docs.uaparser.dev/v1/
   * v2 : https://docs.uaparser.dev
 
 ***
@@ -375,7 +375,7 @@ Made with [contributors-img](https://contrib.rocks).
 
 MIT License
 
-Copyright (c) 2012-2024 Faisal Salman <<f@faisalman.com>>
+Copyright (c) 2012-2026 Faisal Salman <<f@faisalman.com>>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
