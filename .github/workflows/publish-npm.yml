@@ -1,0 +1,26 @@
+name: "Publish: NPM"
+
+on:
+ release:
+   types: [published]
+
+jobs:
+ build:
+   name: "Publish: NPM"
+   runs-on: ubuntu-latest
+   permissions:
+     contents: read
+     id-token: write
+   steps:
+     - uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744 # v3.6.0
+       with:
+         persist-credentials: false
+     - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+       with:
+         node-version: '22'
+         registry-url: 'https://registry.npmjs.org'
+     # Prebuilt files are committed, no dependencies needed to publish.
+     # Explicit dist-tag prevents this branch from taking over `latest` (2.x).
+     - run: npm publish --provenance --access public --tag legacy-0.7
+       env:
+         NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
