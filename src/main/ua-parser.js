@@ -486,6 +486,9 @@
             /(lightpanda)\/([\w\.]+)/i                                          // Lightpanda
             ], [NAME, VERSION], [
 
+            /\b(ladybird)\/v?([\w\.]+)/i                                        // Ladybird
+            ], [NAME, [VERSION, /_/g, '.']], [
+
             /wv\).+chrome\/([\w\.]+).+edgw\//i                                  // Edge WebView2
             ], [VERSION, [NAME, EDGE+' WebView2'], [TYPE, INAPP]], [
 
@@ -966,6 +969,9 @@
             /(lightpanda)\/([\w\.]+)/i                                          // Lightpanda
             ], [NAME, VERSION], [
 
+            /\bladybird\//i                                                     // LibWeb
+            ], [[NAME, 'LibWeb']], [
+
             /webkit\/537\.36.+chrome\/(?!27)([\w\.]+)/i                         // Blink
             ], [VERSION, [NAME, 'Blink']], [
 
@@ -977,8 +983,6 @@
 
             /\b(libweb)/i                                                       // LibWeb
             ], [NAME, VERSION], [
-            /ladybird\//i
-            ], [[NAME, 'LibWeb']], [
 
             /rv\:([\w\.]{1,9})\b.+(gecko)/i                                     // Gecko
             ], [VERSION, NAME]
