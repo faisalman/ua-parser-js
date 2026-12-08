@@ -1,5 +1,5 @@
 //////////////////////////////////////////////////
-/*  bot-detection submodule of UAParser.js v2.0.10
+/*  bot-detection submodule of UAParser.js v2.0.11
     https://github.com/faisalman/ua-parser-js
     Author: Faisal Salman <f@faisalman.com>
     AGPLv3 License */

@@ -1,17 +1,23 @@
 <p><a href="https://uaparser.dev"><img src="https://raw.githubusercontent.com/faisalman/ua-parser-js/gh-pages/images/uap-header.png" alt="UAParser.js" width="100%"></a></p>
 <p align="center">
-    <a href="https://uaparser.dev"><img src="https://github.com/user-attachments/assets/a626166c-17cc-45e3-8ff6-d7e948a5ded0" alt="UAParser.js" width="33%"></a>
-    <a href="https://uaparser.dev"><img src="https://github.com/user-attachments/assets/50da50fc-7c8a-46e3-a2bc-6a8249914372" alt="UAParser.js" width="33%"></a>
-    <a href="https://uaparser.dev"><img src="https://github.com/user-attachments/assets/9f2aaff0-a9b4-4ac9-bdf3-eea8081a2582" alt="UAParser.js" width="33%"></a>
+    <a href="https://docs.uaparser.dev/api/submodules/bot-detection/is-ai-crawler/"><img src="https://github.com/user-attachments/assets/a626166c-17cc-45e3-8ff6-d7e948a5ded0" alt="UAParser.js can detect AI crawlers" width="33%"></a>
+    <a href="https://docs.uaparser.dev/api/main/idata/with-client-hints/"><img src="https://github.com/user-attachments/assets/50da50fc-7c8a-46e3-a2bc-6a8249914372" alt="UAParser.js can utilize Client Hints on top of User-Agent" width="33%"></a>
+    <a href="https://docs.uaparser.dev/info/device/type/"><img src="https://github.com/user-attachments/assets/9f2aaff0-a9b4-4ac9-bdf3-eea8081a2582" alt="UAParser.js can determine device type" width="33%"></a>
+</p>
+<p align="center">
+    <a href="https://docs.uaparser.dev/guides/how-to-detect-ios-26-using-javascript/"><img src="https://docs.uaparser.dev/images/detect-ios-26.png" alt="UAParser.js can detect real iOS version" width="33%"></a>
+    <a href="https://docs.uaparser.dev/guides/how-to-detect-ipad-using-javascript/"><img src="https://docs.uaparser.dev/images/detect-ipad.png" alt="UAParser.js can detect iPad posing as Macintosh" width="33%"></a>
+    <a href="https://docs.uaparser.dev/guides/how-to-detect-macos-10157-using-javascript/"><img src="https://docs.uaparser.dev/images/detect-macos-10157.png" alt="UAParser.js can detect real macOS version" width="33%"></a>
+</p>
+<p align="center">
+    <a href="https://docs.uaparser.dev/guides/how-to-detect-windows-11-using-javascript/"><img src="https://docs.uaparser.dev/images/detect-windows-11.png" alt="UAParser.js can detect Windows 11" width="33%"></a>
+    <a href="https://docs.uaparser.dev/guides/how-to-identify-android-k-device/"><img src="https://docs.uaparser.dev/images/detect-android-k.png" alt="UAParser.js can identify the real model of an Android K device" width="33%"></a>
+    <a href="https://docs.uaparser.dev/guides/how-to-track-ai-visit-using-javascript/"><img src="https://docs.uaparser.dev/images/detect-ai-agents.png" alt="UAParser.js can track AI visits" width="33%"></a>
 </p>
 
 # UAParser.js
 
-Powerful User-Agent detection in a compact, ES5-friendly, dependency-free JavaScript library.
-
-* ✅ **Comprehensive detection**: Identify various kind of browsers, OS, devices, bots, apps, AI crawlers, and more
-* ✅ **Battle-tested at scale**: Backed by an actively maintained, extensive detection database, trusted by leading tech companies
-* ✅ **Runs everywhere**: Use seamlessly in browsers, Node.js, and modern JavaScript runtimes
+Powerful, compact, and actively maintained User-Agent detection. Identifies browsers, OS, devices, bots, apps, AI crawlers, and more. Battle-tested and trusted by those who build the web, from startups to leading tech companies. Runs in browsers, Node.js, and other modern JavaScript runtimes.
 
 # Demo
 

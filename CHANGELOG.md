@@ -76,9 +76,31 @@
 
 --- 
 
+## Version 2.0.11
+
+- Fix ReDoS vulnerability in Archos device & Naver InApp browser detection regex (GHSA-xmcr-vgrj-vxj8)
+- Fix TypeError when Client Hints headers represented as array
+- Fix `Mobile Chrome` mistakenly detected as desktop `Chrome` when using `withClientHints()`
+- Fix Sony Xperia 5 IV & Blackview A200 Pro mistakenly detected as Acer tablet
+- Add new browser: Bertina Browser, ChatGPT, Lightpanda, WhatsApp
+- Add new engine: Lightpanda
+- Add new OS: SteamOS
+- Improve browser detection: Brave, UCBrowser
+- Improve device detection: OPPO, Steam Deck
+- Improve OS detection: macOS
+- `enums` submodule:
+    - Fix `Rogerbot` mistakenly refer to Oncrawl rather than Moz, and `Zoombot` to ZoomInfo rather than Zoom
+    - Fix `Honor` mistakenly listed as a browser rather than a device vendor, and `Baidu Browser` renamed to `Baidu`
+    - Add some missing enums
+- `extensions` submodule:
+    - Add new crawler: BorderxBot, Cloudflare Crawler, FishBot, KimiBot, Kimi-SearchBot, LinerBot, QualifiedBot, WARDBot
+    - Add new fetcher: Kimi-User
+- `bot-detection` submodule:
+    - Add KimiBot to AI crawlers
+
 ## Version 2.0.10
 
-- Fix ReDoS vulnerability by limiting Client Hints input length (GHSA-9h5v-pfqq-x599)
+- Fix ReDoS vulnerability by limiting Client Hints input length (CVE-2026-48125)
 - Add new method `useExtension()` in UAParser to extend custom detection rules
 - Add new device vendor: Blackview, Coolpad, CUBOT, T-Mobile
 - Improve browser detection: Huawei Browser, UCBrowser
@@ -359,6 +381,10 @@
 
 ---
 
+## Version 0.7.42 / 1.0.42
+
+- Fix ReDoS vulnerability in Archos device & Naver InApp browser detection regex (GHSA-xmcr-vgrj-vxj8)
+
 ## Version 0.7.41 / 1.0.41
 
 - Add new browser: Daum, Ladybird
@@ -435,9 +461,9 @@
 
 ## Version 0.7.33 / 1.0.33
 
+- Fix ReDoS vulnerability (CVE-2022-25927)
 - Add new browser : Cobalt
 - Identify Macintosh as an Apple device
-- Fix ReDoS vulnerability
 
 ## Version 0.7.32 / 1.0.32
 
