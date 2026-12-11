@@ -20,10 +20,9 @@ jobs:
      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
        with:
          node-version: '22'
-         registry-url: 'https://registry.npmjs.org'
-     # Trusted publishing requires npm >= 11.5.1 (pinned in package.json `packageManager`)
-     - name: Enable Corepack
-       shell: bash
-       run: corepack enable npm
+     # Trusted publishing requires npm >= 11.5.1
+     # registry-url is omitted: setup-node injects a placeholder NODE_AUTH_TOKEN that blocks OIDC
+     - name: Upgrade npm
+       run: npm install -g npm@^11.5.1 && npm -v
      # Prebuilt files are committed, no dependencies needed to publish.
      - run: npm publish --provenance --access public
