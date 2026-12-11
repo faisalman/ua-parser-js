@@ -1,4 +1,4 @@
-// Type definitions for Helpers submodule of UAParser.js v2.0.10
+// Type definitions for Helpers submodule of UAParser.js v2.0.11
 // Project: https://github.com/faisalman/ua-parser-js
 // Definitions by: Faisal Salman <https://github.com/faisalman>
 

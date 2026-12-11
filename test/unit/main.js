@@ -7,7 +7,7 @@ var traverse    = require('@babel/traverse').default;
 var {UAParser}  = require('../../src/main/ua-parser');
 var {CLIs}      = require('../../src/extensions/ua-parser-extensions');
 var {Extension} = require('../../src/enums/ua-parser-enums');
-var browsers    = require('../data/ua/browser/browser-all.json');
+var browsers    = readJsonFiles('test/data/ua/browser');
 var cpus        = require('../data/ua/cpu/cpu-all.json');
 var devices     = readJsonFiles('test/data/ua/device');
 var engines     = require('../data/ua/engine/engine-all.json');
@@ -419,6 +419,23 @@ describe('Read user-agent data from req.headers', function () {
     it('Can be called with UAParser(headers)', function () {    
         let engine = UAParser(req.headers).engine;
         assert.strictEqual(engine.name, "EdgeHTML");
+    });
+
+    it('Client hints headers represented as an array', function () {
+        const req = {
+            headers : {
+                'sec-ch-ua' : [
+                    '"Chromium";v="126"',
+                    '"Google Chrome";v="126"',
+                    '"Not:A-Brand";v="99"',
+                    '"Custom Browser";v="99"'
+                ]
+            }
+        };
+
+        const { browser } = UAParser(req.headers).withClientHints();
+        assert.strictEqual(browser.name, 'Custom Browser');
+        assert.strictEqual(browser.version, '99');
     });
 
     // Headers supported in node 18+ - https://developer.mozilla.org/en-US/docs/Web/API/Headers

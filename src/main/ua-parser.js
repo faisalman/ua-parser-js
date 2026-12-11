@@ -1,5 +1,5 @@
 /////////////////////////////////////////////////////////////////////////////////
-/* UAParser.js v2.0.10
+/* UAParser.js v2.0.11
    Copyright © 2012-2025 Faisal Salman <f@faisalman.com>
    UAParser.js PRO Enterprise License *//*
    Detect Browser, Engine, OS, CPU, and Device type/model from User-Agent data.
@@ -19,7 +19,7 @@
     // Constants
     /////////////
 
-    var LIBVERSION  = '2.0.10',
+    var LIBVERSION  = '2.0.11',
         UA_MAX_LENGTH = 500,
         USER_AGENT  = 'user-agent',
         EMPTY       = '',
@@ -381,8 +381,8 @@
             /(?:ms|\()(ie) ([\w\.]+)/i,                                         // Internet Explorer
 
             // Blink/Webkit/KHTML based                                         // Flock/RockMelt/Midori/Epiphany/Silk/Skyfire/Bolt/Iron/Iridium/PhantomJS/Bowser/QupZilla/Falkon/LG Browser/Otter/qutebrowser/Dooble/Palemoon/HiBrowser
-            /(atlas|flock|rockmelt|midori|epiphany|silk|skyfire|bolt|iron|vivaldi|iridium|phantomjs|bowser|qupzilla|falkon|rekonq|puffin|whale(?!.+naver)|qqbrowserlite|duckduckgo|klar|helio|(?=comodo_)?dragon|otter|dooble|(?:hi|lg |ovi|qute)browser|palemoon)\/v?([-\w\.]+)/i,
-                                                                                // Atlas/Rekonq/Puffin/Whale/QQBrowserLite/QQ//Vivaldi/DuckDuckGo/Klar/Helio/Dragon
+            /(atlas|bertina|flock|rockmelt|midori|epiphany|silk|skyfire|bolt|iron|vivaldi|iridium|phantomjs|bowser|qupzilla|falkon|rekonq|puffin|whale(?!.+naver)|qqbrowserlite|duckduckgo|klar|helio|(?=comodo_)?dragon|otter|dooble|(?:hi|lg |ovi|qute)browser|palemoon)\/v?([-\w\.]+)/i,
+                                                                                // Atlas/Bertina/Rekonq/Puffin/Whale/QQBrowserLite/QQ//Vivaldi/DuckDuckGo/Klar/Helio/Dragon
             /(brave)(?: chrome)?\/([\d\.]+)/i,                                  // Brave
             /(aloha|heytap|ovi|115|surf|qwant)browser\/([\d\.]+)/i,             // Aloha/HeyTap/Ovi/115/Surf
             /(qwant)(?:ios|mobile)\/([\d\.]+)/i,                                // Qwant
@@ -392,7 +392,7 @@
             ], [VERSION, [NAME, 'Quark']], [
             /\bddg\/([\w\.]+)/i                                                 // DuckDuckGo
             ], [VERSION, [NAME, 'DuckDuckGo']], [
-            /(?:\buc? ?browser|(?:juc.+)ucweb| ucpc)[\/ ]?([\w\.]+)/i           // UCBrowser
+            /(?:\buc? ?browser|(?:juc.+)ucweb| ucpc|\bucmobile)[\/ ]?([\w\.]+)/i // UCBrowser
             ], [VERSION, [NAME, 'UCBrowser']], [
             /microm.+\bqbcore\/([\w\.]+)/i,                                     // WeChat Desktop for Windows Built-in Browser
             /\bqbcore\/([\w\.]+).+microm/i,
@@ -446,22 +446,25 @@
             ], [NAME, VERSION], [
             /(lbbrowser|luakit|rekonq|steam(?= (clie|tenf|gameo)))/i            // LieBao Browser/Luakit/Rekonq/Steam
             ], [NAME], [
+            /version\/([\d\.]+) .+ (brave)$/i,                                  // Brave
             /ome\/([\w\.]+).+(iron(?= saf)|360(?=[es]e$))/i                     // Iron / 360
             ], [VERSION, NAME], [
 
             // WebView
             /((?:fban\/fbios|fb_iab\/fb4a)(?!.+fbav)|;fbav\/([\w\.]+);)/i       // Facebook App for iOS & Android
             ], [[NAME, FACEBOOK], VERSION, [TYPE, INAPP]], [
-            /(kakao(?:talk|story))[\/ ]([\w\.]+)/i,                             // Kakao App
-            /(naver)\(.*?(\d+\.[\w\.]+).*\)/i,                                  // Naver InApp
+                                                                                // ChatGPT/Instagram/Kakao/Klarna/Snapchat
+            /(^chatgpt|instagram|kakao(?:talk|story)|klarna|snapchat)[\/ ]([-\w\.]+)/i,
+            /(naver)\([^)]*?\b(\d+\.[\w\.]+)/i,                                 // Naver InApp
             /(daum)apps[\/ ]([\w\.]+)/i,                                        // Daum App
             /safari (line)\/([\w\.]+)/i,                                        // Line App for iOS
             /\b(line)\/([\w\.]+)\/iab/i,                                        // Line App for Android
             /(alipay)client\/([\w\.]+)/i,                                       // Alipay
             /(twitter)(?:and| f.+e\/([\w\.]+))/i,                               // Twitter
-            /(bing)(?:web|sapphire)\/([\w\.]+)/i,                               // Bing
-            /(instagram|snapchat|klarna)[\/ ]([-\w\.]+)/i                       // Instagram/Snapchat/Klarna
+            /(bing)(?:web|sapphire)\/([\w\.]+)/i                                // Bing
             ], [NAME, VERSION, [TYPE, INAPP]], [
+            /\bwa(?:4a|ios)[\/ ]([\w\.]+)/i                                     // WhatsApp App for iOS & Android
+            ], [VERSION, [NAME, 'WhatsApp'], [TYPE, INAPP]], [
             /\bgsa\/([\w\.]+) .*safari\//i                                      // Google Search Appliance on iOS
             ], [VERSION, [NAME, 'GSA'], [TYPE, INAPP]], [
             /(?:musical_ly|trill)(?:.+app_?version\/|_)([\w\.]+)/i              // TikTok
@@ -479,6 +482,9 @@
 
             /headlesschrome(?:\/([\w\.]+)| )/i                                  // Chrome Headless
             ], [VERSION, [NAME, CHROME+' Headless']], [
+
+            /(lightpanda)\/([\w\.]+)/i                                          // Lightpanda
+            ], [NAME, VERSION], [
 
             /wv\).+chrome\/([\w\.]+).+edgw\//i                                  // Edge WebView2
             ], [VERSION, [NAME, EDGE+' WebView2'], [TYPE, INAPP]], [
@@ -628,7 +634,7 @@
 
             // OPPO
             /; (\w+) bui.+ oppo/i,
-            /\b(cph[12]\d{3}|p(?:af|c[al]|d\w|e[ar])[mt]\d0|x9007|a101op)\b/i
+            /\b(cph[12]\d{3}|p(?:af|c[al]|d\w|e[ar]|f\w)[mt]\d0|x9007|a101op)\b/i
             ], [MODEL, [VENDOR, OPPO], [TYPE, MOBILE]], [
             /\b(opd2(\d{3}a?))(?: bui|\))/i
             ], [MODEL, [VENDOR, strMapper, { 'OnePlus' : ['203', '304', '403', '404', '413', '415'], '*' : OPPO }], [TYPE, TABLET]], [
@@ -686,7 +692,7 @@
             ], [VENDOR, MODEL], [
 
             // Sony
-            /droid.+; (a?\d[0-2]{2}so|[c-g]\d{4}|so[-gl]\w+|xq-\w\w\d\d)(?= bui|\).+chrome\/(?![1-6]{0,1}\d\.))/i
+            /droid.+; (a?\d{3}so|[c-g]\d{4}|so[-gl]\w+|xq-\w\w\d\d)(?= bui|\).+chrome\/(?![1-6]{0,1}\d\.))/i
             ], [MODEL, [VENDOR, SONY], [TYPE, MOBILE]], [
             /sony tablet [ps]/i,
             /\b(?:sony)?sgp\w+(?: bui|\))/i
@@ -735,7 +741,7 @@
             ], [[VENDOR, lowerize], MODEL, [TYPE, strMapper, { 'tablet' : ['p10001l', 'w7001'], '*' : 'mobile' }]], [
 
             // Acer
-            /droid.+; ([ab][1-7]-?[0178a]\d\d?)/i
+            /droid.+; ([ab][1-7]-?[0178a]\d\d?)( bui|\))/i
             ], [MODEL, [VENDOR, 'Acer'], [TYPE, TABLET]], [
 
             // Meizu
@@ -767,7 +773,7 @@
 
             // Archos
             /; (x67 5g|tikeasy \w+|ac[1789]\d\w+)( b|\))/i,
-            /archos ?(5|gamepad2?|([\w ]*[t1789]|hello) ?\d+[\w ]*)( b|\))/i
+            /archos ?(5|gamepad2?|([\w ]*[t1789]|hello) ?\d[\w ]*)( b|\))/i
             ], [MODEL, [VENDOR, 'Archos'], [TYPE, TABLET]], [
             /archos ([\w ]+)( b|\))/i,
             /; (ac[3-6]\d\w{2,8})( b|\))/i 
@@ -775,7 +781,7 @@
 
             // Blackview
             /blackview ([-\w ]+)( b|\))/i,
-            /; (bv\d{4}[-\w ]*)( b|\))/i
+            /; (a200 pro|bv\d{4}[-\w ]*)( b|\))/i
             ], [MODEL, [VENDOR, 'Blackview'], [TYPE, MOBILE]], [
 
             // HMD
@@ -873,10 +879,11 @@
             ], [MODEL, [VENDOR, SONY], [TYPE, CONSOLE]], [
             /\b(xbox(?: one)?(?!; xbox))[\); ]/i                                // Microsoft Xbox
             ], [MODEL, [VENDOR, MICROSOFT], [TYPE, CONSOLE]], [
+            /(steam ?deck)/i
+            ], [[MODEL, /\BD/, ' D'], [VENDOR, 'Valve'], [TYPE, CONSOLE]], [
             /(ouya)/i,                                                          // Ouya
             /(nintendo) (\w+)/i,                                                // Nintendo
             /(retroid) (pocket ([^\)]+))/i,                                     // Retroid Pocket
-            /(valve).+(steam deck)/i,
             /droid.+; ((shield|rgcube|gr0006))( bui|\))/i                       // Nvidia Portable/Anbernic/Logitech
             ], [[VENDOR, strMapper, { 'Nvidia': 'Shield', 'Anbernic': 'RGCUBE', 'Logitech': 'GR0006' }], MODEL, [TYPE, CONSOLE]], [
 
@@ -954,6 +961,9 @@
             ], [VERSION, [NAME, EDGE+'HTML']], [
 
             /(arkweb)\/([\w\.]+)/i                                              // ArkWeb
+            ], [NAME, VERSION], [
+
+            /(lightpanda)\/([\w\.]+)/i                                          // Lightpanda
             ], [NAME, VERSION], [
 
             /webkit\/537\.36.+chrome\/(?!27)([\w\.]+)/i                         // Blink
@@ -1043,9 +1053,12 @@
             /kepler ([\w\.]+); (aft|aeo)/i                                      // Vega OS
             ], [VERSION, [NAME, 'Vega OS']],[
             /(netrange)mmh/i,                                                   // Netrange
-            /(nettv)\/(\d+\.[\w\.]+)/i,                                         // NetTV
+            /(nettv)\/(\d+\.[\w\.]+)/i                                          // NetTV
+            ], [NAME, VERSION], [
 
             // Console
+            /steam ?deck/i                                                      // SteamOS
+            ], [[NAME, 'SteamOS']], [
             /(nintendo|playstation) (\w+)/i,                                    // Nintendo/Playstation
             /(xbox); +xbox ([^\);]+)/i,                                         // Microsoft Xbox (360, One, X, S, Series X, Series S)
             /(pico) .+os([\w\.]+)/i,                                            // Pico
@@ -1297,15 +1310,12 @@
             case OS:
                 // Since iOS 26, Safari's UA reports the OS version as frozen at 18:
                 // https://webkit.org/blog/17333/webkit-features-in-safari-26-0/#update-to-ua-string
-                if (this.get(NAME) == 'iOS' && this.get(VERSION)) {
-                    // Only perform this if iOS version is 18/19
-                    if (/^1[89][^\d]/.exec(this.get(VERSION))) {
-                        // Based on the assumption that "iOS" version is tightly coupled with "Safari" version
-                        var realVersion = /\) Version\/((\d+)[\d\.]*)/.exec(this.ua);
-                        if (realVersion && parseInt(realVersion[2], 10) >= 26) {
-                            // iOS version = Safari version
-                            this.set(VERSION, realVersion[1]);
-                        }
+                if (this.get(NAME) == 'iOS' && this.get(VERSION) && /^1[89][^\d]/.exec(this.get(VERSION))) {
+                    // Based on the assumption that "iOS" version is tightly coupled with "Safari" version
+                    var realVersion = /\) Version\/((\d+)[\d\.]*)/.exec(this.ua);
+                    if (realVersion && parseInt(realVersion[2], 10) >= 26) {
+                        // iOS version = Safari version
+                        this.set(VERSION, realVersion[1]);
                     }
                 }
                 break;
@@ -1334,6 +1344,9 @@
                                 brandName = strMapper(brandName, browserHintsMap);
                                 prevName = this.get(NAME);
                                 if (!(prevName && !/Chrom/.test(prevName) && /Chrom/.test(brandName))) {
+                                    if (brandName == CHROME && uaCH[MOBILE]) {
+                                        brandName = PREFIX_MOBILE + CHROME;
+                                    }
                                     this.set(NAME, brandName)
                                         .set(VERSION, brandVersion)
                                         .set(MAJOR, majorize(brandVersion));
@@ -1444,7 +1457,8 @@
                 var normalized = {};
                 for (var header in headers) {
                     if (headers.hasOwnProperty(header)) {
-                        normalized[String(header).toLowerCase()] = headers[header];
+                        var value = headers[header];
+                        normalized[String(header).toLowerCase()] = Array.isArray(value) ? value.join(', ') : value;
                     }
                 }
                 headers = normalized;

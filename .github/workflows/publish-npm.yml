@@ -1,5 +1,7 @@
 name: "Publish: NPM"
 
+# Authenticates via npm trusted publishing (OIDC), no NPM_TOKEN needed.
+# Provenance is generated automatically.
 on:
  release:
    types: [published]
@@ -13,12 +15,15 @@ jobs:
      id-token: write
    steps:
      - uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744 # v3.6.0
-     - uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3.9.1
        with:
-         node-version: '18.x'
+         persist-credentials: false
+     - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+       with:
+         node-version: '22'
          registry-url: 'https://registry.npmjs.org'
-     - run: npm install -g npm
-     - run: npm ci
+     # Trusted publishing requires npm >= 11.5.1 (pinned in package.json `packageManager`)
+     - name: Enable Corepack
+       shell: bash
+       run: corepack enable npm
+     # Prebuilt files are committed, no dependencies needed to publish.
      - run: npm publish --provenance --access public
-       env:
-         NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
