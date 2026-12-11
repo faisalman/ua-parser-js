@@ -57,6 +57,14 @@ Each issue is evaluated based on severity:
 
 ## Recent Incidents & Fixes
 
+### 2026 - ReDoS Vulnerability in Client Hints (Medium)
+
+- CVE ID: CVE-2026-48125
+- CVSS Score: 5.3/10
+- GHSA: [GHSA-9h5v-pfqq-x599](https://github.com/faisalman/ua-parser-js/security/advisories/GHSA-9h5v-pfqq-x599)
+- Affected versions: `>=2.0.1,<2.0.10`
+- Description: Unlike the User-Agent string, Client Hints values were not subject to a length limit, so a crafted `Sec-CH-UA-Model` header could trigger catastrophic backtracking in a device regex when using `withClientHints()`. Only server-side use is affected, and the impact is availability only. The vulnerable regex was fixed and the Client Hints input length is now limited. Fix released in `2.0.10`.
+
 ### 2022 - ReDoS Vulnerability (High)
 
 - CVE ID: CVE-2022-25927
