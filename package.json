@@ -1,7 +1,7 @@
 {
   "title": "UAParser.js PRO Personal",
   "name": "@ua-parser-js/pro-personal",
-  "version": "2.0.10",
+  "version": "2.0.11",
   "author": "Faisal Salman <f@faisalman.com> (http://faisalman.com)",
   "description": "Detect Browser, Engine, OS, CPU, and Device type/model from User-Agent & Client Hints data. Supports browser & node.js environment",
   "keywords": [
@@ -242,7 +242,7 @@
   "bin": "./script/cli.js",
   "sideEffects": false,
   "scripts": {
-    "build": "./script/build-dist.sh && ./script/build-esm.js",
+    "build": "./script/build-esm.js && ./script/build-dist.sh",
     "build+test": "npm run build && npm run test",
     "test": "./script/test-all.sh",
     "test:dts-lint": "tsd --typings src/main/ua-parser.d.ts --files test/static/dts-lint.ts",
@@ -252,7 +252,7 @@
     "test:lockfile-lint": "lockfile-lint -p package-lock.json",
     "test:mocha": "mocha --recursive test/unit",
     "test:nyc": "nyc --timeout=50000 --include=src/**/*.js npm run test",
-    "test:playwright": "npx playwright install && playwright test test/e2e --browser all"
+    "test:playwright": "playwright test test/e2e --browser all"
   },
   "dependencies": {
     "detect-europe-js": "^0.1.2",
@@ -263,7 +263,7 @@
     "@babel/parser": "7.15.8",
     "@babel/traverse": "7.23.2",
     "@jazzer.js/core": "^4.0.0",
-    "@playwright/test": "^1.57.0",
+    "@playwright/test": "^1.60.0",
     "eslint": "^9.39.1",
     "jshint": "~2.13.6",
     "lockfile-lint": "^4.14.1",
@@ -304,5 +304,10 @@
       "type": "github",
       "url": "https://github.com/sponsors/faisalman"
     }
-  ]
+  ],
+  "packageManager": "npm@11.16.0+sha512.03be172fc3b199c7a06433163e459be5b110a6983c1dd6305b7ac10f6b0fa12e1440755a8df6b1064ab2ccb789df0474919fb9c684e322dc57685ede21752ccb",
+  "allowScripts": {
+    "fsevents@2.1.3": true,
+    "fsevents@2.3.2": true
+  }
 }

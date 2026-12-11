@@ -3,7 +3,7 @@
 // Source: /src/browser-detection/browser-detection.js
 
 //////////////////////////////////////////////////////
-/*  browser-detection submodule of UAParser.js v2.0.10
+/*  browser-detection submodule of UAParser.js v2.0.11
     https://github.com/faisalman/ua-parser-js
     Author: Faisal Salman <f@faisalman.com>
     UAParser.js PRO Personal License */

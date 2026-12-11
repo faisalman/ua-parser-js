@@ -1,5 +1,5 @@
 //////////////////////////////////////////////////
-/*  bot-detection submodule of UAParser.js v2.0.10
+/*  bot-detection submodule of UAParser.js v2.0.11
     https://github.com/faisalman/ua-parser-js
     Author: Faisal Salman <f@faisalman.com>
     UAParser.js PRO Personal License */
@@ -138,6 +138,9 @@ const AICrawlers = new BotList(Crawlers, 'name', [
     Crawler.META_FACEBOOKBOT,
     Crawler.META_EXTERNALAGENT,
     Crawler.META_WEBINDEXER,
+
+    // Moonshot AI
+    Crawler.MOONSHOT_KIMIBOT,
 
     // OpenAI
     Crawler.OPENAI_GPTBOT,

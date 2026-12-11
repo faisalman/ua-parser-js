@@ -310,6 +310,16 @@
         }
     },
     {
+        "desc"    : "Kimi-User",
+        "ua"      : "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; Kimi-User/1.0; +https://www.kimi.com/policies/kimi-crawlers",
+        "expect"  :
+        {
+            "name"    : "Kimi-User",
+            "version" : "1.0",
+            "type"    : "fetcher"
+        }
+    },
+    {
         "desc"    : "Meta-ExternalFetcher",
         "ua"      : "meta-externalfetcher/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
         "expect"  :
@@ -546,6 +556,16 @@
         {
             "name"    : "WhatsApp",
             "version" : "2.23.20.0",
+            "type"    : "fetcher"
+        }
+    },
+    {
+        "desc"    : "WARDBot",
+        "ua"      : "Mozilla/5.0 (compatible; WARDBot/1.0; http://ward.ai/robot)",
+        "expect"  :
+        {
+            "name"    : "WARDBot",
+            "version" : "1.0",
             "type"    : "fetcher"
         }
     },
