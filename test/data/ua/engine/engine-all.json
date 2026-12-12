@@ -82,6 +82,15 @@
     },
     {
         "desc"    : "LibWeb",
+        "ua"      : "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Ladybird/2026.49.2 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
+        "expect"  :
+        {
+            "name"    : "LibWeb",
+            "version" : "undefined"
+        }
+    },
+    {
+        "desc"    : "LibWeb",
         "ua"      : "Mozilla/4.0 (SerenityOS; x86) LibWeb+LibJS (Not KHTML, nor Gecko) LibWeb",
         "expect"  :
         {
