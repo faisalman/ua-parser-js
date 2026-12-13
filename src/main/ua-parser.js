@@ -436,6 +436,8 @@
             ], [VERSION, [NAME, HUAWEI + SUFFIX_BROWSER]], [
             /samsungbrowser\/([\w\.]+)/i                                        // Samsung Internet
             ], [VERSION, [NAME, SAMSUNG + ' Internet']], [
+            /jeevesbrowser\/([\w\.]+)/i                                         // Jeeves Browser
+            ], [VERSION, [NAME, 'Jeeves Browser']], [
             /metasr[\/ ]?([\d\.]+)/i                                            // Sogou Explorer
             ], [VERSION, [NAME, SOGOU + ' Explorer']], [
             /(sogou)mo\w+\/([\d\.]+)/i                                          // Sogou Mobile

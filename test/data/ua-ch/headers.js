@@ -171,6 +171,24 @@ const UACHTests = [
         }
     },
     {
+        desc: 'Jeeves Browser',
+        headers : {
+            'user-agent': 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.7204.179 Mobile Safari/537.36 JeevesBrowser/1.47',
+            'sec-ch-ua': '"Jeeves Browser";v="1", "Chromium";v="138"',
+            'sec-ch-ua-full-version-list': '"Jeeves Browser";v="1.47", "Chromium";v="138.0.7204.179"',
+            'sec-ch-ua-mobile': '?1',
+            'sec-ch-ua-platform': '"Android"'
+        },
+        expect: {
+            browser : {
+                name : 'Jeeves Browser',
+                version : '1.47',
+                major : '1',
+                type : undefined
+            }
+        }
+    },
+    {
         desc: 'Lighthouse',
         headers : {
             'sec-ch-ua': '"Chromium";v="119", "Google Chrome";v="119", "Lighthouse";v="11.5.0"'

@@ -1,0 +1,20 @@
+[
+    {
+        "desc": "Jeeves Browser on Android",
+        "ua": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.7204.179 Mobile Safari/537.36 JeevesBrowser/1.47",
+        "expect": {
+            "name": "Jeeves Browser",
+            "version": "1.47",
+            "major": "1"
+        }
+    },
+    {
+        "desc": "Jeeves Browser desktop-site mode",
+        "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.7204.179 Safari/537.36 JeevesBrowser/1.47",
+        "expect": {
+            "name": "Jeeves Browser",
+            "version": "1.47",
+            "major": "1"
+        }
+    }
+]
