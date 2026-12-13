@@ -187,7 +187,8 @@ strong.subtle {
     line-height: .98;
 }
 
-.hero h1 span {
+.hero h1 span,
+.hero h1 div:nth-child(2) {
     color: #a98cff;
 }
 
@@ -748,6 +749,14 @@ pre {
 .showcase-hint .icon {
     margin-right: .45em;
     color: inherit;
+}
+
+#download {
+    position: relative;
+    left: 50%;
+    width: min(1320px, calc(100vw - 48px)) !important;
+    max-width: none;
+    transform: translateX(-50%);
 }
 
 #download .ui.cards > .card {

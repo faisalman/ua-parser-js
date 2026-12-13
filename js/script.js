@@ -22,7 +22,7 @@ $(document)
         $('#demo-result').transition('zoom', function () {
             if (result.browser.name) {
                 var version = result.browser.version!==undefined?result.browser.version:'-';
-                $('#browser-txt').html('<span class="ui large basic violet label">' + result.browser.name + '</span><span class="ui large basic violet label">' + version + '</span>');
+                $('#browser-txt').empty().append($('<span class="ui large basic violet label">').text(result.browser.name), $('<span class="ui large basic violet label">').text(version));
                 $('#browser-img').attr('src', 'images/browsers/' + result.browser.name.toLowerCase() + '.png').on('error', function () {
                     $(this).attr('src', 'images/browsers/default.png');
                 });
@@ -32,7 +32,7 @@ $(document)
             }
             if (result.engine.name) {
                 var version = result.engine.version!==undefined?result.engine.version:'-';
-                $('#engine-txt').html('<span class="ui large basic violet label">' + result.engine.name + '</span><span class="ui large basic violet label">' + version + '</span>');/*
+                $('#engine-txt').empty().append($('<span class="ui large basic violet label">').text(result.engine.name), $('<span class="ui large basic violet label">').text(version));/*
                 $('#engine-img').attr('src', 'images/engines/' + result.engine.name.toLowerCase() + '.png').on('error', function () {
                     $(this).attr('src', 'images/engines/default.png');
                 });*/
@@ -42,7 +42,7 @@ $(document)
             }
             if (result.os.name) {
                 var version = result.os.version!==undefined?result.os.version:'-';
-                $('#os-txt').html('<span class="ui large basic violet label">' + result.os.name + '</span><span class="ui large basic violet label">' + version + '</span>');
+                $('#os-txt').empty().append($('<span class="ui large basic violet label">').text(result.os.name), $('<span class="ui large basic violet label">').text(version));
                 $('#os-img').attr('src', 'images/os/' + result.os.name.toLowerCase() + '.png').on('error', function () {
                     $(this).attr('src', 'images/os/default.png');
                 });
@@ -51,7 +51,7 @@ $(document)
                 $('#os-img').attr('src', 'images/os/default.png');
             }
             if (result.cpu.architecture) {
-                $('#cpu-txt').html('<span class="ui large basic violet label">' + result.cpu.architecture + '</span>');
+                $('#cpu-txt').empty().append($('<span class="ui large basic violet label">').text(result.cpu.architecture));
                 $('#cpu-img').attr('src', 'images/cpu/' + result.cpu.architecture.toLowerCase() + '.png').on('error', function () {
                     $(this).attr('src', 'images/cpu/default.png');
                 });
@@ -60,7 +60,7 @@ $(document)
                 $('#cpu-img').attr('src', 'images/cpu/default.png');
             }
             if (result.device.type) {
-                $('#type-txt').html('<span class="ui large basic violet label">' + result.device.type + '</span>');
+                $('#type-txt').empty().append($('<span class="ui large basic violet label">').text(result.device.type));
                 $('#type-img').attr('src', 'images/types/' + result.device.type.toLowerCase() + '.png').on('error', function () {
                     $(this).attr('src', 'images/types/default.png');
                 });
@@ -71,7 +71,7 @@ $(document)
             if (result.device.vendor || result.device.model) {
                 var vendor = result.device.vendor!=undefined?result.device.vendor:'-';
                 var model = result.device.model!==undefined?result.device.model:'-';
-                $('#device-txt').html('<span class="ui large basic violet label">' + vendor + '</span><span class="ui large basic violet label">' + model + '</span>');
+                $('#device-txt').empty().append($('<span class="ui large basic violet label">').text(vendor), $('<span class="ui large basic violet label">').text(model));
                 if (result.device.vendor) {
                     $('#device-img').attr('src', 'images/companies/' + result.device.vendor.toLowerCase() + '.png').on('error', function () {
                         $(this).attr('src', 'images/companies/default.png');
@@ -84,10 +84,10 @@ $(document)
                 $('#device-img').attr('src', 'images/companies/default.png');
             }
             if(result.browser.type) {
-                $('#category-txt').html('<span class="ui large basic violet label">' + result.browser.type + '</span>');
+                $('#category-txt').empty().append($('<span class="ui large basic violet label">').text(result.browser.type));
             } else {
                 if (result.engine.name) {
-                    $('#category-txt').html('<span class="ui large basic violet label">browser</span>');
+                    $('#category-txt').empty().append($('<span class="ui large basic violet label">').text('browser'));
                 } else {
                     $('#category-txt').text('-');
                 }
@@ -110,7 +110,7 @@ $(document)
 /*            if (result.gpu.vendor) {
                 var vendor = result.gpu.vendor!=undefined?result.gpu.vendor:'-';
                 var model = result.gpu.model!==undefined?result.gpu.model:'-';
-                $('#gpu-txt').html('<span class="ui large green label">' + vendor + '</span><span class="ui large green label">' + model + '</span>');
+                $('#gpu-txt').empty().append($('<span class="ui large green label">').text(vendor), $('<span class="ui large green label">').text(model));
                 $('#gpu-img').attr('src', 'images/companies/' + result.gpu.vendor.toLowerCase() + '.png').on('error', function () {
                     $(this).attr('src', 'images/companies/default.png');
                 });

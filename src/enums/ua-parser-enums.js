@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////
-/*  Enums for UAParser.js v2.0.10
+/*  Enums for UAParser.js v2.0.11
     https://github.com/faisalman/ua-parser-js
     Author: Faisal Salman <f@faisalman.com>
     AGPLv3 License */
@@ -23,6 +23,7 @@ const BrowserName = Object.freeze({
     AVIRA: 'Avira Secure Browser',
     BAIDU: 'Baidu',
     BASILISK: 'Basilisk',
+    BERTINA: 'Bertina',
     BING: 'Bing',
     BLAZER: 'Blazer',
     BOLT: 'Bolt',
@@ -50,6 +51,7 @@ const BrowserName = Object.freeze({
     EDGE: 'Edge',
     EDGE_WEBVIEW: 'Edge WebView',
     EDGE_WEBVIEW2: 'Edge WebView2',
+    ELECTRON: 'Electron',
     EPIPHANY: 'Epiphany',
     FACEBOOK: 'Facebook',
     FALKON: 'Falkon',
@@ -74,12 +76,14 @@ const BrowserName = Object.freeze({
     ICEDRAGON: 'IceDragon',
     ICEWEASEL: 'IceWeasel',
     IE: 'IE',
+    IE_MOBILE: 'IEMobile',
     INSTAGRAM: 'Instagram',
     IRIDIUM: 'Iridium',
     IRON: 'Iron',
     JASMINE: 'Jasmine',
     KONQUEROR: 'Konqueror',
     KAKAO: 'KakaoTalk',
+    KAKAO_STORY: 'KAKAOSTORY',
     KHTML: 'KHTML',
     K_MELEON: 'K-Meleon',
     KLAR: 'Klar',
@@ -91,6 +95,7 @@ const BrowserName = Object.freeze({
     LIBREWOLF: 'LibreWolf',
     LIEBAO: 'LBBROWSER',
     LIGHTHOUSE: 'Lighthouse',
+    LIGHTPANDA: 'Lightpanda',
     LINE: 'Line',
     LINKEDIN: 'LinkedIn',
     LINKS: 'Links',
@@ -168,6 +173,7 @@ const BrowserName = Object.freeze({
     WECHAT: 'WeChat',
     WEIBO: 'Weibo',
     WHALE: 'Whale',
+    WHATSAPP: 'WhatsApp',
     WOLVIC: 'Wolvic',
     YANDEX: 'Yandex',
     ZALO: 'Zalo'
@@ -335,6 +341,7 @@ const EngineName = Object.freeze({
     ICAB: 'iCab',
     KHTML: 'KHTML',
     LIBWEB: 'LibWeb',
+    LIGHTPANDA: 'Lightpanda',
     LINKS: 'Links',
     LYNX: 'Lynx',
     NETFRONT: 'NetFront',
@@ -426,6 +433,7 @@ const OSName = Object.freeze({
     SERIES40: 'Series40',
     SLACKWARE: 'Slackware',
     SOLARIS: 'Solaris',
+    STEAMOS: 'SteamOS',
     SUSE: 'SUSE',
     SYMBIAN: 'Symbian',
     TIZEN: 'Tizen',
@@ -539,6 +547,7 @@ const Extension = Object.freeze({
             GOOGLE_CLOUDVERTEXBOT: 'Google-CloudVertexBot',
             GOOGLE_EXTENDED: 'Google-Extended',
             GOOGLE_INSPECTIONTOOL: 'Google-InspectionTool',
+            GOOGLE_MEDIAPARTNERS: 'Mediapartners-Google',
             GOOGLE_NOTEBOOKLM: 'Google-NotebookLM',
             GOOGLE_OTHER: 'GoogleOther',
             GOOGLE_OTHER_IMAGE: 'GoogleOther-Image',
@@ -598,6 +607,7 @@ const Extension = Object.freeze({
             SOGOU_PIC_SPIDER: 'Sogou Pic Spider',
             SOGOU_WEB_SPIDER: 'Sogou web spider',
             STARTPAGE: 'Startpage',
+            STARTPAGE_PRIVATEIMAGEPROXY: 'StartpagePrivateImageProxy',
             SURLY_BOT: 'SurdotlyBot',
             TIMPI_BOT: 'Timpibot',
             TOGETHER_BOT: 'Together-Bot',
@@ -747,8 +757,8 @@ const Extension = Object.freeze({
             MICROSOFT_PREVIEW: 'MicrosoftPreview',
             MISTRALAI_USER: 'MistralAI-User',
             MOONSHOT_KIMI_USER: 'Kimi-User',
+            MOZ_ROGERBOT: 'rogerbot',
             NAVER_BLUENO: 'Blueno',
-            ONCRAWL_ROGERBOT: 'rogerbot',
             OPENAI_CHATGPT_USER: 'ChatGPT-User',
             PERPLEXITY_USER: 'Perplexity-User',
             PINTEREST_BOT: 'Pinterestbot',
@@ -778,9 +788,10 @@ const Extension = Object.freeze({
             YANDEX_SEARCHSHOP: 'YandexSearchShop',
             YANDEX_SITELINKS: 'YandexSitelinks',
             YANDEX_USERPROXY: 'YandexUserproxy',
-            ZOOMINFO_BOT: 'Zoombot'
+            ZOOM_BOT: 'Zoombot'
         },
         InApp: {
+            CHATGPT: 'ChatGPT',
             DISCORD: 'Discord',
             EVERNOTE: 'Evernote',
             FIGMA: 'Figma',

@@ -1,5 +1,5 @@
 /////////////////////////////////////////////////////////////////////////////////
-/* UAParser.js v2.0.10
+/* UAParser.js v2.0.11
    Copyright © 2012-2026 Faisal Salman <f@faisalman.com>
    AGPLv3 License *//*
    Detect Browser, Engine, OS, CPU, and Device type/model from User-Agent data.
@@ -19,7 +19,7 @@
     // Constants
     /////////////
 
-    var LIBVERSION  = '2.0.10',
+    var LIBVERSION  = '2.0.11',
         UA_MAX_LENGTH = 500,
         USER_AGENT  = 'user-agent',
         EMPTY       = '',
@@ -381,8 +381,8 @@
             /(?:ms|\()(ie) ([\w\.]+)/i,                                         // Internet Explorer
 
             // Blink/Webkit/KHTML based                                         // Flock/RockMelt/Midori/Epiphany/Silk/Skyfire/Bolt/Iron/Iridium/PhantomJS/Bowser/QupZilla/Falkon/LG Browser/Otter/qutebrowser/Dooble/Palemoon/HiBrowser
-            /(atlas|flock|rockmelt|midori|epiphany|silk|skyfire|bolt|iron|vivaldi|iridium|phantomjs|bowser|qupzilla|falkon|rekonq|puffin|whale(?!.+naver)|qqbrowserlite|duckduckgo|klar|helio|(?=comodo_)?dragon|otter|dooble|(?:hi|lg |ovi|qute)browser|palemoon)\/v?([-\w\.]+)/i,
-                                                                                // Atlas/Rekonq/Puffin/Whale/QQBrowserLite/QQ//Vivaldi/DuckDuckGo/Klar/Helio/Dragon
+            /(atlas|bertina|flock|rockmelt|midori|epiphany|silk|skyfire|bolt|iron|vivaldi|iridium|phantomjs|bowser|qupzilla|falkon|rekonq|puffin|whale(?!.+naver)|qqbrowserlite|duckduckgo|klar|helio|(?=comodo_)?dragon|otter|dooble|(?:hi|lg |ovi|qute)browser|palemoon)\/v?([-\w\.]+)/i,
+                                                                                // Atlas/Bertina/Rekonq/Puffin/Whale/QQBrowserLite/QQ//Vivaldi/DuckDuckGo/Klar/Helio/Dragon
             /(brave)(?: chrome)?\/([\d\.]+)/i,                                  // Brave
             /(aloha|heytap|ovi|115|surf|qwant)browser\/([\d\.]+)/i,             // Aloha/HeyTap/Ovi/115/Surf
             /(qwant)(?:ios|mobile)\/([\d\.]+)/i,                                // Qwant
@@ -392,7 +392,7 @@
             ], [VERSION, [NAME, 'Quark']], [
             /\bddg\/([\w\.]+)/i                                                 // DuckDuckGo
             ], [VERSION, [NAME, 'DuckDuckGo']], [
-            /(?:\buc? ?browser|(?:juc.+)ucweb| ucpc)[\/ ]?([\w\.]+)/i           // UCBrowser
+            /(?:\buc? ?browser|(?:juc.+)ucweb| ucpc|\bucmobile)[\/ ]?([\w\.]+)/i // UCBrowser
             ], [VERSION, [NAME, 'UCBrowser']], [
             /microm.+\bqbcore\/([\w\.]+)/i,                                     // WeChat Desktop for Windows Built-in Browser
             /\bqbcore\/([\w\.]+).+microm/i,
@@ -455,7 +455,7 @@
             ], [[NAME, FACEBOOK], VERSION, [TYPE, INAPP]], [
                                                                                 // ChatGPT/Instagram/Kakao/Klarna/Snapchat
             /(^chatgpt|instagram|kakao(?:talk|story)|klarna|snapchat)[\/ ]([-\w\.]+)/i,
-            /(naver)\(.*?(\d+\.[\w\.]+).*\)/i,                                  // Naver InApp
+            /(naver)\([^)]*?\b(\d+\.[\w\.]+)/i,                                 // Naver InApp
             /(daum)apps[\/ ]([\w\.]+)/i,                                        // Daum App
             /safari (line)\/([\w\.]+)/i,                                        // Line App for iOS
             /\b(line)\/([\w\.]+)\/iab/i,                                        // Line App for Android
@@ -463,6 +463,8 @@
             /(twitter)(?:and| f.+e\/([\w\.]+))/i,                               // Twitter
             /(bing)(?:web|sapphire)\/([\w\.]+)/i                                // Bing
             ], [NAME, VERSION, [TYPE, INAPP]], [
+            /\bwa(?:4a|ios)[\/ ]([\w\.]+)/i                                     // WhatsApp App for iOS & Android
+            ], [VERSION, [NAME, 'WhatsApp'], [TYPE, INAPP]], [
             /\bgsa\/([\w\.]+) .*safari\//i                                      // Google Search Appliance on iOS
             ], [VERSION, [NAME, 'GSA'], [TYPE, INAPP]], [
             /(?:musical_ly|trill)(?:.+app_?version\/|_)([\w\.]+)/i              // TikTok
@@ -480,6 +482,9 @@
 
             /headlesschrome(?:\/([\w\.]+)| )/i                                  // Chrome Headless
             ], [VERSION, [NAME, CHROME+' Headless']], [
+
+            /(lightpanda)\/([\w\.]+)/i                                          // Lightpanda
+            ], [NAME, VERSION], [
 
             /wv\).+chrome\/([\w\.]+).+edgw\//i                                  // Edge WebView2
             ], [VERSION, [NAME, EDGE+' WebView2'], [TYPE, INAPP]], [
@@ -629,7 +634,7 @@
 
             // OPPO
             /; (\w+) bui.+ oppo/i,
-            /\b(cph[12]\d{3}|p(?:af|c[al]|d\w|e[ar])[mt]\d0|x9007|a101op)\b/i
+            /\b(cph[12]\d{3}|p(?:af|c[al]|d\w|e[ar]|f\w)[mt]\d0|x9007|a101op)\b/i
             ], [MODEL, [VENDOR, OPPO], [TYPE, MOBILE]], [
             /\b(opd2(\d{3}a?))(?: bui|\))/i
             ], [MODEL, [VENDOR, strMapper, { 'OnePlus' : ['203', '304', '403', '404', '413', '415'], '*' : OPPO }], [TYPE, TABLET]], [
@@ -768,7 +773,7 @@
 
             // Archos
             /; (x67 5g|tikeasy \w+|ac[1789]\d\w+)( b|\))/i,
-            /archos ?(5|gamepad2?|([\w ]*[t1789]|hello) ?\d+[\w ]*)( b|\))/i
+            /archos ?(5|gamepad2?|([\w ]*[t1789]|hello) ?\d[\w ]*)( b|\))/i
             ], [MODEL, [VENDOR, 'Archos'], [TYPE, TABLET]], [
             /archos ([\w ]+)( b|\))/i,
             /; (ac[3-6]\d\w{2,8})( b|\))/i 
@@ -874,10 +879,11 @@
             ], [MODEL, [VENDOR, SONY], [TYPE, CONSOLE]], [
             /\b(xbox(?: one)?(?!; xbox))[\); ]/i                                // Microsoft Xbox
             ], [MODEL, [VENDOR, MICROSOFT], [TYPE, CONSOLE]], [
+            /(steam ?deck)/i
+            ], [[MODEL, /\BD/, ' D'], [VENDOR, 'Valve'], [TYPE, CONSOLE]], [
             /(ouya)/i,                                                          // Ouya
             /(nintendo) (\w+)/i,                                                // Nintendo
             /(retroid) (pocket ([^\)]+))/i,                                     // Retroid Pocket
-            /(valve).+(steam deck)/i,
             /droid.+; ((shield|rgcube|gr0006))( bui|\))/i                       // Nvidia Portable/Anbernic/Logitech
             ], [[VENDOR, strMapper, { 'Nvidia': 'Shield', 'Anbernic': 'RGCUBE', 'Logitech': 'GR0006' }], MODEL, [TYPE, CONSOLE]], [
 
@@ -955,6 +961,9 @@
             ], [VERSION, [NAME, EDGE+'HTML']], [
 
             /(arkweb)\/([\w\.]+)/i                                              // ArkWeb
+            ], [NAME, VERSION], [
+
+            /(lightpanda)\/([\w\.]+)/i                                          // Lightpanda
             ], [NAME, VERSION], [
 
             /webkit\/537\.36.+chrome\/(?!27)([\w\.]+)/i                         // Blink
@@ -1044,9 +1053,12 @@
             /kepler ([\w\.]+); (aft|aeo)/i                                      // Vega OS
             ], [VERSION, [NAME, 'Vega OS']],[
             /(netrange)mmh/i,                                                   // Netrange
-            /(nettv)\/(\d+\.[\w\.]+)/i,                                         // NetTV
+            /(nettv)\/(\d+\.[\w\.]+)/i                                          // NetTV
+            ], [NAME, VERSION], [
 
             // Console
+            /steam ?deck/i                                                      // SteamOS
+            ], [[NAME, 'SteamOS']], [
             /(nintendo|playstation) (\w+)/i,                                    // Nintendo/Playstation
             /(xbox); +xbox ([^\);]+)/i,                                         // Microsoft Xbox (360, One, X, S, Series X, Series S)
             /(pico) .+os([\w\.]+)/i,                                            // Pico
@@ -1332,6 +1344,9 @@
                                 brandName = strMapper(brandName, browserHintsMap);
                                 prevName = this.get(NAME);
                                 if (!(prevName && !/Chrom/.test(prevName) && /Chrom/.test(brandName))) {
+                                    if (brandName == CHROME && uaCH[MOBILE]) {
+                                        brandName = PREFIX_MOBILE + CHROME;
+                                    }
                                     this.set(NAME, brandName)
                                         .set(VERSION, brandVersion)
                                         .set(MAJOR, majorize(brandVersion));
