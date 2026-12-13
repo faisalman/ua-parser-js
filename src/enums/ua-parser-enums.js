@@ -81,6 +81,7 @@ const BrowserName = Object.freeze({
     IRIDIUM: 'Iridium',
     IRON: 'Iron',
     JASMINE: 'Jasmine',
+    JEEVES: 'Jeeves Browser',
     KONQUEROR: 'Konqueror',
     KAKAO: 'KakaoTalk',
     KAKAO_STORY: 'KAKAOSTORY',
