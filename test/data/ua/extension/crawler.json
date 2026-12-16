@@ -670,6 +670,26 @@
         }
     },
     {
+        "desc"    : "ExaSearchBot",
+        "ua"      : "Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)",
+        "expect"  :
+        {
+            "name"    : "ExaSearchBot",
+            "version" : "1.0",
+            "type"    : "crawler"
+        }
+    },
+    {
+        "desc"    : "ExaSearchBot-Images",
+        "ua"      : "Mozilla/5.0 (compatible; ExaSearchBot-Images/1.0; +https://images.crawler.exa.ai)",
+        "expect"  :
+        {
+            "name"    : "ExaSearchBot-Images",
+            "version" : "1.0",
+            "type"    : "crawler"
+        }
+    },
+    {
         "desc"    : "FacebookBot",
         "ua"      : "Mozilla/5.0 (compatible; FacebookBot/1.0; +https://developers.facebook.com/docs/sharing/webmasters/facebookbot/",
         "expect"  :

@@ -45,8 +45,15 @@ const AIAssistants = new BotList(Fetchers, 'name', [
     // Cohere
     Fetcher.COHERE_AI,
 
+    // Diffbot
+    Fetcher.DIFFBOT_USER,
+
     // DuckDuckGo
     Fetcher.DUCKDUCKGO_ASSISTBOT,
+
+    // Exa
+    Fetcher.EXA_USER,
+    Fetcher.EXA_USER_IMAGES,
 
     // Google
     Fetcher.GOOGLE_GEMINI_DEEP_RESEARCH,
@@ -109,6 +116,10 @@ const AICrawlers = new BotList(Crawlers, 'name', [
 
     // Diffbot
     Crawler.DIFFBOT,
+
+    // Exa
+    Crawler.EXA_SEARCHBOT,
+    Crawler.EXA_SEARCHBOT_IMAGES,
 
     // Google
     Crawler.GOOGLE_EXTENDED,

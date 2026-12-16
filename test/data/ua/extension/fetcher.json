@@ -130,6 +130,16 @@
         }
     },
     {
+        "desc"    : "Diffbot-User",
+        "ua"      : "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 (compatible; Diffbot-User/1.0; +https://www.diffbot.com)",
+        "expect"  :
+        {
+            "name"    : "Diffbot-User",
+            "version" : "1.0",
+            "type"    : "fetcher"
+        }
+    },
+    {
         "desc"    : "Discordbot",
         "ua"      : "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
         "expect"  :
@@ -146,6 +156,26 @@
         {
             "name"    : "DuckAssistBot",
             "version" : "1.2",
+            "type"    : "fetcher"
+        }
+    },
+    {
+        "desc"    : "ExaUser",
+        "ua"      : "Mozilla/5.0 (compatible; ExaUser/1.0; +https://exauser.crawler.exa.ai)",
+        "expect"  :
+        {
+            "name"    : "ExaUser",
+            "version" : "1.0",
+            "type"    : "fetcher"
+        }
+    },
+    {
+        "desc"    : "ExaUser-Images",
+        "ua"      : "Mozilla/5.0 (compatible; ExaUser-Images/1.0; +https://exauser-images.crawler.exa.ai)",
+        "expect"  :
+        {
+            "name"    : "ExaUser-Images",
+            "version" : "1.0",
             "type"    : "fetcher"
         }
     },

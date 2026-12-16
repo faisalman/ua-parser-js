@@ -20,7 +20,7 @@ const EMAIL     = 'email';
 const FETCHER   = 'fetcher';
 const INAPP     = 'inapp';
 const MEDIAPLAYER = 'mediaplayer';
-const LIBRARY    = 'library';
+const LIBRARY   = 'library';
 
 // Helper to normalize specific email client names
 const normalizeEmailName = function (str) {
@@ -102,6 +102,9 @@ const Crawlers = Object.freeze({
 
             // Daum / HubSpot Crawler
             /(daum(?:oa)?(?:-image)?|hubspot crawler)[ \/]([\w\.]+)/i,
+
+            // ExaSearchBot[-Images] - https://crawler.exa.ai/
+            /(exasearchbot(?:-images)?)\/([\w\.]+)/i,
 
             // Facebook / Meta 
             // https://developers.facebook.com/docs/sharing/webmasters/web-crawlers
@@ -321,6 +324,7 @@ const Fetchers = Object.freeze({
             // AhrefsSiteAudit - https://ahrefs.com/robot/site-audit
             // Buffer Link Preview Bot - https://scraper.buffer.com/about/bots/link-preview-bot
             // ChatGPT-User - https://platform.openai.com/docs/plugins/bot
+            // Diffbot-User - https://www.diffbot.com/docs/crawl/faq/robots-txt
             // DuckAssistBot - https://duckduckgo.com/duckassistbot/
             // Feedly - https://feedly.com/fetcher.html
             // FlipboardProxy - https://about.flipboard.com/proxy-service/
@@ -329,10 +333,13 @@ const Fetchers = Object.freeze({
             // Perplexity-User - https://docs.perplexity.ai/guides/bots
             // MistralAI-User - https://docs.mistral.ai/robots/
             // Yandex Bots - https://yandex.com/bots
-            /(asana|ahrefssiteaudit|(?:bing|microsoft)preview|blueno|(?:amzn|chatgpt|claude|kimi|mistralai|perplexity)-user|cohere-ai|flipboardproxy|hubspot page fetcher|mastodon|(?:bitly|bufferlinkpreview|discord|duckassist|linkedin|pinterest|reddit|roger|siteaudit|twitter|uptime(?:ro)?|ward|zoom)bot|google-site-verification|iframely|kakaotalk-scrap|meta-externalfetcher|y!?j-dlc|yandex(?:calendar|direct(?:dyn)?|fordomain|pagechecker|searchshop)|yadirectfetcher|whatsapp)\/([\w\.]+)/i,
+            /(asana|ahrefssiteaudit|(?:bing|microsoft)preview|blueno|(?:amzn|chatgpt|claude|diffbot|kimi|mistralai|perplexity)-user|cohere-ai|flipboardproxy|hubspot page fetcher|mastodon|(?:bitly|bufferlinkpreview|discord|duckassist|linkedin|pinterest|reddit|roger|siteaudit|twitter|uptime(?:ro)?|ward|zoom)bot|google-site-verification|iframely|kakaotalk-scrap|meta-externalfetcher|y!?j-dlc|yandex(?:calendar|direct(?:dyn)?|fordomain|pagechecker|searchshop)|yadirectfetcher|whatsapp)\/([\w\.]+)/i,
 
             // Bluesky
             /(bluesky) cardyb\/([\w\.]+)/i,
+
+            // ExaUser[-Images] - https://exauser.crawler.exa.ai/
+            /(exauser(?:-images)?)\/([\w\.]+)/i,
 
             // Feedly
             /(feedly)(?:bot)?\/([\w\.]+)/i,
