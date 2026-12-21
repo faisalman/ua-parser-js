@@ -1,0 +1,357 @@
+/* =====================================================================
+   Package Options cards (uaparser.dev)
+   CSS for the containing .ui.four.stackable.cards div and its four cards.
+   Semantic UI itself is not included (the page already loads it).
+   The #download rules assume the cards sit inside #download, as on the site.
+   ===================================================================== */
+
+/* ---------- Site variables used by the cards ---------- */
+:root {
+    --line: #e8e4ef;
+    --violet: #7047eb;
+    --violet-dark: #5632c7;
+}
+
+/* ---------- Existing site rules: buttons, cards, tooltips ---------- */
+
+.ui.violet.button,
+.ui.violet.buttons .button {
+    background: var(--violet);
+}
+
+.ui.violet.button:hover,
+.ui.violet.buttons .button:hover {
+    background: var(--violet-dark);
+}
+
+#download .ui.cards > .card {
+    position: relative;
+    z-index: 0;
+    overflow: visible;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+#download .ui.cards > .card:hover {
+    z-index: 2;
+    border-color: #cfc4ee;
+    box-shadow: 0 18px 40px rgba(53, 36, 96, .1);
+    transform: translateY(-3px);
+}
+
+#download [data-tooltip] {
+    cursor: help;
+    text-decoration: underline dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+
+/* ---------- New: DeviceAtlas Enterprise card + 4-column layout ---------- */
+
+/* =====================================================================
+   DeviceAtlas Enterprise card (.da-premium) for Semantic UI
+   Works as <div class="ui card da-premium"> on its own, or as
+   <div class="card da-premium"> inside a .ui.cards row.
+   Selectors out-rank Semantic UI's own card rules.
+   ===================================================================== */
+:is(.ui.card, .ui.cards > .card).da-premium {
+  --da-accent: var(--violet, #7047eb);
+  --da-accent-hover: var(--violet-dark, #5632c7);
+  --da-accent-rgb: 112, 71, 235;
+  --da-text: #1d1d22;
+  --da-text-muted: #7c7b85;
+  --da-text-feature: #55545d;
+  --da-border: #e3e2e8;
+  --da-radius: 14px;
+  --da-btn-h: 38px;
+  --da-ribbon-h: 28px;
+  --da-tap-cycle: 2.4s;
+  --da-font: "Google Sans Code", "SFMono-Regular", Consolas, monospace;
+
+  position: relative;
+  container: da-card / inline-size;   /* lets the title size itself to the card */
+  overflow: visible;                  /* lets the hand break out of the card */
+  background: var(--da-accent);       /* shows behind the band and rounded corners */
+  border: 2px solid var(--da-accent);
+  border-radius: var(--da-radius);
+  box-shadow:
+      0 0 0 6px rgba(var(--da-accent-rgb), 0.06),
+      0 12px 40px -6px rgba(var(--da-accent-rgb), 0.35),
+      0 30px 70px -20px rgba(var(--da-accent-rgb), 0.30);
+  font-family: var(--da-font);
+  color: var(--da-text);
+  -webkit-font-smoothing: antialiased;
+}
+:is(.ui.card, .ui.cards > .card).da-premium .header,
+:is(.ui.card, .ui.cards > .card).da-premium .ui.button { font-family: var(--da-font); }
+
+/* Optional .da-premium--lift: in a row of plain cards the band rises above
+   the row so every card's top edge and bottom edge still line up. */
+.ui.cards > .card.da-premium.da-premium--lift {
+  margin-top: calc(0.875em - var(--da-ribbon-h));
+}
+
+/* ---------- Top band ---------- */
+:is(.ui.card, .ui.cards > .card).da-premium > .da-premium__ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--da-ribbon-h);
+  padding: 0 12px;
+  border-radius: 12px 12px 0 0 !important;   /* beats Semantic's > :first-child */
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+:is(.ui.card, .ui.cards > .card).da-premium .da-premium__ribbon-text {
+  position: relative;                 /* the hand is anchored to the end of this text */
+}
+
+/* ---------- Content sections ---------- */
+:is(.ui.card, .ui.cards > .card).da-premium > .content {
+  background: #fff;
+  border-top: 0;
+  padding: 0;
+}
+:is(.ui.card, .ui.cards > .card).da-premium > .content.da-premium__head {
+  flex-grow: 1;                       /* grows like the other cards' headers, so dividers sit level */
+  padding: 12px 16px 14px;
+  border-bottom: 1px solid var(--da-border);
+  border-radius: 12px 12px 0 0;
+}
+:is(.ui.card, .ui.cards > .card).da-premium > .content.da-premium__head > .header {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--da-text);
+}
+/* narrower cards: smaller title so "DeviceAtlas Enterprise" stays on one line */
+@container da-card (max-width: 289px) {
+  :is(.ui.card, .ui.cards > .card).da-premium > .content.da-premium__head > .header { font-size: 15px; }
+}
+:is(.ui.card, .ui.cards > .card).da-premium > .content.da-premium__head > .meta {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--da-text-muted);
+}
+:is(.ui.card, .ui.cards > .card).da-premium > .content.da-premium__body {
+  flex-grow: 1;
+  padding: 16px;
+  border-bottom: 1px solid var(--da-border);
+}
+:is(.ui.card, .ui.cards > .card).da-premium .da-premium__label {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--da-text);
+}
+
+/* ---------- Feature list: thin ticks instead of bullets ---------- */
+:is(.ui.card, .ui.cards > .card).da-premium .ui.list {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  color: var(--da-text-feature);
+}
+:is(.ui.card, .ui.cards > .card).da-premium .ui.list > .item {
+  position: relative;
+  padding: 3.5px 0 3.5px 20px;
+  line-height: 1.35;
+}
+:is(.ui.card, .ui.cards > .card).da-premium .ui.list > .item::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: calc(3.5px + 0.675em - 5.5px);  /* centred on the first line */
+  width: 11px;
+  height: 11px;
+  background: currentColor;
+  opacity: .85;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.2 6.4l2.4 2.4 5.2-5.6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.2 6.4l2.4 2.4 5.2-5.6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:is(.ui.card, .ui.cards > .card).da-premium .ui.list [data-tooltip] {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+/* ---------- Footer + button ---------- */
+:is(.ui.card, .ui.cards > .card).da-premium > .extra.content {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 20px;
+  border-top: 0 !important;
+  border-radius: 0 0 12px 12px !important;   /* beats Semantic's > :last-child */
+}
+:is(.ui.card, .ui.cards > .card).da-premium .ui.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--da-btn-h);
+  margin: 0;
+  padding: 0 18px;
+  border-radius: 3px;
+  background: var(--da-accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+:is(.ui.card, .ui.cards > .card).da-premium .ui.button:hover,
+:is(.ui.card, .ui.cards > .card).da-premium .ui.button:focus { background: var(--da-accent-hover); color: #fff; }
+:is(.ui.card, .ui.cards > .card).da-premium .ui.button > .icon {
+  margin: 0;
+  height: auto;
+  opacity: 1;
+  font-size: 15px;
+}
+
+/* ---------- Hand cursor tapping the band ---------- */
+:is(.ui.card, .ui.cards > .card).da-premium .da-premium__cursor {
+  position: absolute;
+  left: calc(100% + 5px);             /* just after "Unlock Premium" at any card width */
+  top: calc(50% - 21px);
+  width: 47.5px;
+  aspect-ratio: 46 / 47;
+  z-index: 2;
+  pointer-events: none;
+}
+:is(.ui.card, .ui.cards > .card).da-premium .da-premium__cursor svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+:is(.ui.card, .ui.cards > .card).da-premium .da-premium__cursor-hand {
+  transform-origin: 14.7px 16px;      /* fingertip */
+  filter: drop-shadow(0 2px 3px rgba(29, 29, 34, 0.25));
+  animation: da-cursor-tap var(--da-tap-cycle) linear infinite;
+}
+:is(.ui.card, .ui.cards > .card).da-premium .da-premium__cursor .da-ray {
+  fill: #fff;
+  opacity: 0;
+  animation: da-cursor-ray var(--da-tap-cycle) linear infinite;
+}
+@keyframes da-cursor-tap {
+  0%, 46%   { transform: translate(0, 0) scale(1);
+              animation-timing-function: cubic-bezier(.55, 0, .8, .2); }
+  58%       { transform: translate(-.8px, -.8px) scale(.9);
+              animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  72%, 100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes da-cursor-ray {
+  0%, 58%   { opacity: 0; transform: translate(calc(var(--dx) * -2px), calc(var(--dy) * -2px));
+              animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  62%       { opacity: 1; transform: translate(0, 0);
+              animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  80%, 100% { opacity: 0; transform: translate(calc(var(--dx) * 4px), calc(var(--dy) * 4px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.ui.card, .ui.cards > .card).da-premium .da-premium__cursor-hand { animation: none; }
+  :is(.ui.card, .ui.cards > .card).da-premium .da-premium__cursor .da-ray { animation: none; opacity: 1; }
+}
+
+/* ---------- uaparser.dev: Package Options with a 4th column ---------- */
+/* Google Sans Code on every card. The site's own Semantic build already does
+   this; stock Semantic UI uses Lato, so this keeps the cards right either way.
+   Icons are skipped so their icon font still works. */
+#download .ui.four.cards > .card,
+#download .ui.four.cards > .card :not(.icon) {
+  font-family: "Google Sans Code", "SFMono-Regular", Consolas, monospace;
+}
+/* #download's card rule (border, radius, shadow) out-ranks the card's own
+   styles, so restate them here for the DeviceAtlas card. */
+#download .ui.cards > .card.da-premium {
+  z-index: 1;
+  border: 2px solid var(--da-accent);
+  border-radius: var(--da-radius);
+  box-shadow:
+      0 0 0 6px rgba(var(--da-accent-rgb), 0.06),
+      0 12px 40px -6px rgba(var(--da-accent-rgb), 0.35),
+      0 30px 70px -20px rgba(var(--da-accent-rgb), 0.30);
+}
+#download .ui.cards > .card.da-premium:hover {
+  z-index: 2;
+  border-color: var(--da-accent);
+  box-shadow:
+      0 0 0 6px rgba(var(--da-accent-rgb), 0.08),
+      0 18px 44px -6px rgba(var(--da-accent-rgb), 0.42),
+      0 34px 76px -20px rgba(var(--da-accent-rgb), 0.34);
+}
+/* Line under the price sits level on all four cards: the header blocks get
+   the same height instead of stretching with the card. The DeviceAtlas card's
+   header is 1px shorter because its border is 1px thicker (2px vs 1px). */
+#download .ui.four.cards {
+  --pkg-head-h: 69px;   /* the other cards' natural header height: line sits right under the price */
+}
+#download .ui.four.cards > .card:not(.da-premium) > .content:first-child {
+  flex-grow: 0;
+  min-height: var(--pkg-head-h);
+}
+#download .ui.four.cards > .card.da-premium > .content.da-premium__head {
+  flex-grow: 0;
+  min-height: var(--pkg-head-h);
+  padding-top: 10px;
+  padding-bottom: 12px;
+}
+/* Match the other cards' spacing so the section label and the line above
+   the buttons also sit level */
+#download .ui.four.cards > .card.da-premium > .content.da-premium__body {
+  padding-top: 14px;
+}
+#download .ui.four.cards > .card.da-premium > .extra.content {
+  padding-top: 9.5px;
+  padding-bottom: 9.5px;
+}
+@media only screen and (max-width: 767px) {
+  #download .ui.four.cards > .card > .content:first-child,
+  #download .ui.four.cards > .card.da-premium > .content.da-premium__head {
+    min-height: 0;
+  }
+}
+
+/* Four across is too tight below ~1200px: switch to 2 x 2 and drop the lift
+   (the rows' flex stretch keeps the cards level). */
+@media only screen and (min-width: 768px) and (max-width: 1200px) {
+  #download .ui.four.cards > .card {
+    width: calc(50% - 1.5em);
+  }
+  #download .ui.cards > .card.da-premium.da-premium--lift {
+    margin-top: 0.875em;
+  }
+}
+/* Stacked on phones: normal spacing plus room for the hand above the card */
+@media only screen and (max-width: 767px) {
+  #download .ui.cards > .card.da-premium.da-premium--lift {
+    margin-top: 1.75em;
+  }
+}
+
+/* DeviceAtlas Enterprise: upgrade card and comparison column for uaparser.dev */
+.ui.cards>.card.da-card{border:1px solid #00C2A9;box-shadow:0 8px 24px rgba(0,194,169,.16);overflow:hidden}
+.ui.cards>.card.da-card>.content:first-child{background:#0A1D54;border-radius:11px 11px 0 0;min-height:67px;flex-grow:0}
+.ui.cards>.card.da-card .da-card__brand{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;color:#fff;font-size:18px;font-weight:700;line-height:23px;height:23px}
+.ui.cards>.card.da-card .da-card__brand .da-logo{display:block}
+.ui.cards>.card.da-card .da-badge{font-size:11px;line-height:1;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0A1D54;background:#19F4B0;border-radius:4px;padding:4px 6px}
+.ui.cards>.card.da-card>.content:first-child>.meta{color:#C9F3EC}
+.ui.cards>.card.da-card .ui.sub.header{color:#00806F}
+.ui.cards>.card.da-card .ui.list>li::marker{color:#00A892}
+.ui.button.da-button{background:#00806F;color:#fff}
+.ui.button.da-button:hover,.ui.button.da-button:focus{background:#006B5D;color:#fff}
+/* Comparison column */
+.ui.table th.da-col,.ui.table td.da-col{background:#F0FBF9!important;border-left:2px solid #00C2A9!important;border-right:2px solid #00C2A9!important}
+.ui.table thead tr:first-child th.da-col{border-top:2px solid #00C2A9!important;border-radius:8px 8px 0 0}
+.ui.table tr:last-child td.da-col{border-bottom:2px solid #00C2A9!important}
+.ui.table .da-col .da-logo{display:inline-block;vertical-align:middle}
+.ui.table tr.da-group td{padding-top:22px!important;font-weight:700}
+.ui.table tr.da-group td .da-logo{vertical-align:-2px;margin-right:6px}
+.ui.table td.da-na{background:#FAFAFC!important}
