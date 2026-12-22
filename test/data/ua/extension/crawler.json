@@ -870,6 +870,26 @@
         }
     },
     {
+        "desc"    : "Google-GeminiNotebook - Mobile agent",
+        "ua"      : "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 (compatible; Google-GeminiNotebook; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-gemininotebook)",
+        "expect"  :
+        {
+            "name"    : "Google-GeminiNotebook",
+            "version" : "undefined",
+            "type"    : "crawler"
+        }
+    },
+    {
+        "desc"    : "Google-GeminiNotebook - Desktop agent",
+        "ua"      : "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36 (compatible; Google-GeminiNotebook; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-gemininotebook)",
+        "expect"  :
+        {
+            "name"    : "Google-GeminiNotebook",
+            "version" : "undefined",
+            "type"    : "crawler"
+        }
+    },
+    {
         "desc"    : "Google-NotebookLM",
         "ua"      : "Google-NotebookLM",
         "expect"  :
@@ -1066,6 +1086,26 @@
         {
             "name"    : "meta-webindexer",
             "version" : "1.1",
+            "type"    : "crawler"
+        }
+    },
+    {
+        "desc"    : "MistralAI-Index",
+        "ua"      : "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Index/1.0; +https://docs.mistral.ai/robots)",
+        "expect"  :
+        {
+            "name"    : "MistralAI-Index",
+            "version" : "1.0",
+            "type"    : "crawler"
+        }
+    },
+    {
+        "desc"    : "MistralAI-Training",
+        "ua"      : "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Training/1.0; +https://docs.mistral.ai/robots)",
+        "expect"  :
+        {
+            "name"    : "MistralAI-Training",
+            "version" : "1.0",
             "type"    : "crawler"
         }
     },
