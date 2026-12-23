@@ -25,6 +25,14 @@
 
 Powerful, compact, and actively maintained User-Agent detection. Identifies browsers, OS, devices, bots, apps, AI crawlers, and more. Battle-tested and trusted by those who build the web, from startups to leading tech companies. Runs in browsers, Node.js, and other modern JavaScript runtimes.
 
+# Quick Start
+
+```js
+// ESM: import { UAParser } from 'ua-parser-js';
+// CommonJS: const { UAParser } = require('ua-parser-js');
+const result = new UAParser('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36').getResult();
+```
+
 # Demo
 
   * Live demo: https://uaparser.dev
