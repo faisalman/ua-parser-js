@@ -9,9 +9,13 @@ describe('isAIAssistant()', () => {
         // AI Assistants
         const claudeAgent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-Agent/1.0) Chrome/154.0.0.0 Safari/537.36';
         const googleAgent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent) Chrome/W.X.Y.Z Safari/537.36';
+        const exaUser = 'Mozilla/5.0 (compatible; ExaUser/1.0; +https://exauser.crawler.exa.ai)';
+        const exaUserImages = 'Mozilla/5.0 (compatible; ExaUser-Images/1.0; +https://exauser-images.crawler.exa.ai)';
 
         assert.equal(isAIAssistant(claudeAgent), true);
         assert.equal(isAIAssistant(googleAgent), true);
+        assert.equal(isAIAssistant(exaUser), true);
+        assert.equal(isAIAssistant(exaUserImages), true);
 
         // Non-AI Assistants
         const chrome = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36';
