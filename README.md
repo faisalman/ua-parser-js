@@ -1,3 +1,9 @@
+#### Featured Sponsors
+
+<p><a href="https://deviceatlas.com/upgrade-from-uaparser?utm_campaign=62381205-DA_2026_UAParser_Website&utm_source=UAParser-website&utm_medium=package-options-link"><img src="https://github.com/user-attachments/assets/be525980-baaa-4882-b241-0f3a4d2d7151" alt="DeviceAtlas: enterprise grade device intelligence" width="100%"></a></p>
+
+---
+
 <p><a href="https://uaparser.dev"><img src="https://raw.githubusercontent.com/faisalman/ua-parser-js/gh-pages/images/uap-header.png" alt="UAParser.js" width="100%"></a></p>
 <p align="center">
     <a href="https://docs.uaparser.dev/api/submodules/bot-detection/is-ai-crawler/"><img src="https://github.com/user-attachments/assets/a626166c-17cc-45e3-8ff6-d7e948a5ded0" alt="UAParser.js can detect AI crawlers" width="33%"></a>
@@ -242,18 +248,6 @@ Before upgrading from `v0.7` / `v1.0`, please read [CHANGELOG](CHANGELOG.md) to 
         </tr>
     </tfoot>
 </table>
-
-## NEW: Managed REST API
-
-Skip the installation, use the User-Agent API in any application:
-
-<a href="https://uaparser.dev/#rest-api"><img src="https://uaparser.dev/images/uap-cloud-api.png" width="50%"></a>
-
-* ✅ **Works everywhere**: Integrate with JavaScript, Python, PHP, Java, or any HTTP client
-* ✅ **Production-ready**: Powered by UAParser.js and continuously updated
-* ✅ **Zero maintenance**: We manage the packages, parser updates, device data, and infrastructure for you
-
-Learn more and start building at [uaparser.dev/#rest-api](https://uaparser.dev/#rest-api)
 
 # Development
 
