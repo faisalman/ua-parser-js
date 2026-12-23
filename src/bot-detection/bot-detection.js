@@ -40,6 +40,7 @@ const AIAssistants = new BotList(Fetchers, 'name', [
     Fetcher.AMAZON_NOVA_ACT,
 
     // Anthropic
+    Fetcher.ANTHROPIC_CLAUDE_AGENT,
     Fetcher.ANTHROPIC_CLAUDE_USER,
 
     // Cohere
@@ -56,6 +57,7 @@ const AIAssistants = new BotList(Fetchers, 'name', [
     Fetcher.EXA_USER_IMAGES,
 
     // Google
+    Fetcher.GOOGLE_AGENT,
     Fetcher.GOOGLE_GEMINI_DEEP_RESEARCH,
 
     // Mistral AI
@@ -123,6 +125,7 @@ const AICrawlers = new BotList(Crawlers, 'name', [
 
     // Google
     Crawler.GOOGLE_EXTENDED,
+    Crawler.GOOGLE_GEMINI_NOTEBOOK,
     Crawler.GOOGLE_NOTEBOOKLM,
     Crawler.GOOGLE_OTHER,
     Crawler.GOOGLE_OTHER_IMAGE,
@@ -149,6 +152,10 @@ const AICrawlers = new BotList(Crawlers, 'name', [
     Crawler.META_FACEBOOKBOT,
     Crawler.META_EXTERNALAGENT,
     Crawler.META_WEBINDEXER,
+
+    // Mistral AI
+    Crawler.MISTRALAI_INDEX,
+    Crawler.MISTRALAI_TRAINING,
 
     // Moonshot AI
     Crawler.MOONSHOT_KIMIBOT,
