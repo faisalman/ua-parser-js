@@ -41,4 +41,25 @@ describe('ReDoS: crafted input should be parsed in linear time', () => {
             assert(elapsedMs(parse) < MAX_MS);
         });
     });
+
+    // The single-parse Archos case above still took tens of ms after
+    // #855: the two unbounded `[\w ]*` segments around `[t1789] ?\d`
+    // keep redistributing the digit run when `( b|\))` never matches.
+    // Repeating the parse makes that residual cost unambiguous.
+    it('Archos device regex stays fast over repeated parses', () => {
+        const ua = 'archos '.repeat(15) + '1'.repeat(395);
+        assert(elapsedMs(() => {
+            for (let i = 0; i < 20; i++) UAParser(ua);
+        }) < MAX_MS);
+    });
+
+    it('Archos device regex still detects a real Archos tablet', () => {
+        const device = UAParser(
+            'Mozilla/5.0 (Linux; Android 13; ARCHOS T101 FHD WiFi Build/T00624; wv) ' +
+            'AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.159 Safari/537.36'
+        ).device;
+        assert.strictEqual(device.vendor, 'Archos');
+        assert.strictEqual(device.model, 'T101 FHD WiFi');
+        assert.strictEqual(device.type, 'tablet');
+    });
 });
