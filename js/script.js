@@ -18,8 +18,11 @@ $(document)
     var autosizeUA = function () {
         var el = $uaInput.get(0);
         if (!el) return;
+        // Measure natural content height without the flex stretch from the neighbouring window
+        el.style.flexGrow = '0';
         el.style.height = 'auto';
         el.style.height = el.scrollHeight + 'px';
+        el.style.flexGrow = '';
     };
 
     var syncDirty = function () {

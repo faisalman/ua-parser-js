@@ -848,7 +848,7 @@ strong.subtle {
 
 #ua-txt {
     display: block;
-    flex: 1;
+    flex: 1 0 auto;
     width: 100%;
     min-height: 3.5em;
     margin: 0;
@@ -943,17 +943,19 @@ strong.subtle {
 }
 
 #ua-result-wrap {
-    max-height: 280px;
     margin: 0;
     padding: 12px 24px 20px;
     border-radius: 0;
     background: transparent;
-    overflow: auto;
+    overflow: visible;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 #ua-result-wrap code,
 #ua-result-wrap code.hljs {
     padding: 0;
+    overflow: visible;
     color: #d9d5e2;
     background: transparent;
     font-size: 12.5px;
