@@ -110,16 +110,17 @@
                     <div class="visual-bar">
                         <span class="visual-dots"><i></i><i></i><i></i></span>
                         <span>ua-parser.js</span>
-                        <span class="visual-live"><i></i> user-agent detected</span>
+                        <span class="visual-live" id="hero-status"><i></i> <span>user-agent detected</span></span>
                     </div>
+                    <div class="hero-progress" aria-hidden="true"><i id="hero-progress-bar"></i></div>
                     <div class="visual-input">
                         <div class="visual-label">
                             <span>Raw client signals</span>
-                            <span>input</span>
+                            <span id="hero-source">input</span>
                         </div>
                         <code id="hero-ua">Mozilla/5.0 (compatible; device and browser identifiers...)</code>
                     </div>
-                    <div class="visual-transform">
+                    <div class="visual-transform" id="hero-transform">
                         <span></span>
                         <div><img src="images/uap-logo.png" alt=""> Detect User-Agent ...</div>
                         <i class="arrow down icon"></i>
@@ -129,7 +130,7 @@
                         <span>Structured client insights</span>
                         <span>output</span>
                     </div>
-                    <pre><code id="hero-result" class="language-json"><span class="json-key">"browser"</span>: {
+                    <pre><code id="hero-result" class="nohighlight"><span class="json-key">"browser"</span>: {
   <span class="json-key">"name"</span>: <span class="json-value">"Chrome"</span>,
   <span class="json-key">"version"</span>: <span class="json-value">"139.0.0.0"</span>
 },
@@ -184,211 +185,170 @@
             <div id="demo" class="ui horizontal divider">
                 DEMO: USER-AGENT PLAYGROUND.
             </div>
-            <div class="ui tall stacked very padded segment">
-                <div class="ui basic segment">
-                    <div class="ui two column very relaxed grid">
-                        <div class="column">
-                            <div class="ui basic segment">
-                                <h2 class="ui header">
-                                    Default User-Agent string:
-                                </h2>                       
-                            </div>       
-                            <div class="ui basic segment">
-                                <span class="ui pointing below basic label">😵‍💫💢 Confusing</span>
-                                <span class="ui pointing below basic label">🫤❓ Inconsistent</span>
-                                <span class="ui pointing below basic label">😭💸 Costly</span>
-                            </div>   
-                        </div>
-                        <div class="column">
-                            <div class="ui basic segment">
-                                <h2 class="ui header">
-                                    Identified by UAParser.js:
-                                </h2>                           
-                            </div>
-                            <div class="ui basic segment">
-                                <span class="ui pointing below basic label">🙂✨ Concise</span>
-                                <span class="ui pointing below basic label">🙂💡 Insightful</span>
-                                <span class="ui pointing below basic label">🙂💰 Cost-efficient</span>
-                            </div>      
-                        </div>
+            <div id="demo-panel" class="ui tall stacked very padded segment">
+                <button type="button" class="ui right floated basic violet labeled icon button" id="demo-reset">
+                    <i class="crosshairs icon"></i>
+                    USE MY BROWSER
+                </button>
+                <h2 class="ui header">
+                    <i class="flask violet icon"></i>
+                    <div class="content">
+                        See what UAParser.js sees
+                        <div class="sub header">Pick an example or edit the User-Agent in the console below to parse it instantly.</div>
                     </div>
-                    <div class="ui vertical divider">
-                        VS
-                    </div>
-                </div>
-                <div class="ui basic segment">
-                    <div class="ui two column very relaxed internally celled stackable grid">
-                        <div class="column">
-                            <div class="ui black big basic label">
-                            <p id="ua-txt" class="code"></p>
-                                <button id="btn-clipboard"
-                                class="ui labeled icon violet button" data-clipboard-target="#ua-txt"><i
-                                    class="clone icon"></i>COPY</button>
-                            </div>
-                        </div>
-                        <div class="column">
-                            <pre><code id="ua-result" class="language-json"></code></pre>
-                        </div>             
-                    </div>
-                </div>
-                <div class="ui placeholder segment">
-                <div id="demo-result">
-                    <div class="ui equal width stackable internally celled grid">
-                        <div class="column">
-                            <div class="ui large label">
-                                <i class="edge icon"></i>
-                                Browser
-                            </div>
-                            <div class="ui center aligned header">
-                                <div class="header" id="browser-txt"></div>
-                            </div>
-                            <div class="ui basic segment">
-                                <img alt="detected browser icon" class="ui tiny centered image" id="browser-img" src="">
-                            </div>
-                        </div>
-                        <div class="column">
-                            <div class="ui large label">
-                                <i class="windows icon"></i>
-                                OS
-                            </div>
-                            <div class="ui center aligned header">
-                                <div class="header" id="os-txt"></div>
-                            </div>
-                            <div class="ui basic segment">
-                                <img alt="detected os icon" class="ui tiny centered image" id="os-img" src="">
-                            </div>
-                        </div>
-                        <div class="column">
-                            <div class="ui large label">
-                                <i class="microchip icon"></i>
-                                CPU Architecture
-                            </div>
-                            <div class="ui center aligned header">
-                                <div id="cpu-txt"></div>
-                            </div>
-                            <div class="ui basic segment">
-                                <img alt="detected cpu icon" class="ui tiny centered image" id="cpu-img" src="">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="ui fitted divider"></div>
-                    <div class="ui equal width stackable internally celled grid">
-                        <div class="column">
-                            <div class="ui large label">
-                                <i class="cog icon"></i>
-                                Engine
-                            </div>
-                            <div class="ui basic segment">
-                                <div class="ui center aligned header">
-                                    <div class="header" id="engine-txt"></div>
-                                </div>
-                            </div>
-                            <!--div class="ui basic segment">
-                                <img alt="detected engine icon" class="ui tiny centered image" id="engine-img" src="">
-                            </div-->
-                        </div>
-                        <div class="column">
-                            <div class="ui large label">
-                                <i class="tv icon"></i>
-                                Device Type
-                            </div>
-                            <div class="ui basic segment">
-                                <img alt="detected device type icon" class="ui tiny centered image" id="type-img" src="">
-                                <div class="ui center aligned header">
-                                    <div class="header" id="type-txt"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="column">
-                            <div class="ui large label">
-                                <i class="mobile alternate icon"></i>
-                                Device Vendor & Model
-                            </div>
-                            <div class="ui basic segment">
-                                <img alt="detected device vendor icon" class="ui tiny centered image" id="device-img" src="">
-                                <div class="ui center aligned header">
-                                    <div class="header" id="device-txt"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="ui fitted divider"></div>
-                    <div class="ui equal width stackable internally celled grid">
-                        <div class="column">
-                            <div class="ui large label">
-                                <i class="globe icon"></i>
-                                Category
-                            </div>
-                            <div class="ui basic segment">
-                                <div class="ui center aligned header">
-                                    <div class="header" id="category-txt">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="column">
-                            <div class="ui large label">
-                                <i class="chrome icon"></i>
-                                isChromeFamily()
-                            </div>
-                            <div class="ui basic segment">
-                                <div class="ui center aligned header">
-                                    <div class="header" id="ischrome-txt">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="column">
-                            <div class="ui large label">
-                                <i class="user secret icon"></i>
-                                isBot()
-                            </div>
-                            <div class="ui basic segment">
-                                <div class="ui center aligned header">
-                                    <div class="header" id="isbot-txt">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="column">
-                            <div class="ui large label">
-                                <i class="bug icon"></i>
-                                isAICrawler()
-                            </div>
-                            <div class="ui basic segment">
-                                <div class="ui center aligned header">
-                                    <div class="header" id="isaibot-txt">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                </div>
-                <div class="ui horizontal divider">
-                    TRY MORE EXAMPLES
-                </div>
-                <form class="ui large form">
+                </h2>
+                <div class="ui clearing divider"></div>
+
+                <form class="ui form demo-controls" onsubmit="return false;">
                     <div class="field">
-                        <label>Select a User-Agent example:</label>
-                        <select class="ui search dropdown" id="demo-select">
+                        <label for="custom-ua">Enter your own User-Agent to test:</label>
+                        <div class="ui fluid action input">
+                            <input type="text" id="custom-ua" name="custom-ua" autocomplete="off" spellcheck="false"
+                                placeholder="Mozilla/5.0 (Linux; U; Android 4.0.3; H4NY4-C0NT0H Build/CR7) . . . .">
+                            <button type="button" class="ui right labeled icon violet button" id="custom-ua-btn">
+                                <i class="redo alternate icon"></i>
+                                CHECK
+                            </button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>OR select a User-Agent example:</label>
+                        <select class="ui fluid search dropdown" id="demo-select">
                             <option value="">Select</option>
                         </select>
                     </div>
-                    <div class="field">
-                        <label>OR enter your own User-Agent to test:</label>
-                        <div class="ui right action input">
-                            <input type="text" name="custom-ua"
-                                placeholder="Mozilla/5.0 (Linux; U; Android 4.0.3; H4NY4-C0NT0H Build/CR7) . . . .">
-                            <div class="ui right labeled icon violet button" id="demo-btn">
-                                <i class="redo alternate icon"></i>
-                                CHECK
+                </form>
+
+                <div class="ui two column stackable grid demo-flow">
+                    <div class="column">
+                        <div class="demo-console">
+                            <div class="visual-bar">
+                                <span class="visual-dots"><i></i><i></i><i></i></span>
+                                <span>user-agent.txt</span>
+                                <button type="button" id="btn-clipboard" class="demo-copy" data-clipboard-target="#ua-txt" title="Copy User-Agent">
+                                    <i class="clone outline icon"></i>copy
+                                </button>
+                            </div>
+                            <div class="visual-input demo-console-body">
+                                <div class="visual-label">
+                                    <span>User-Agent string</span>
+                                    <span>input</span>
+                                </div>
+                                <textarea id="ua-txt" class="code demo-fade is-updating" rows="2" autocomplete="off" spellcheck="false"
+                                    aria-label="User-Agent string to parse"
+                                    placeholder="Mozilla/5.0 (Linux; U; Android 4.0.3; H4NY4-C0NT0H Build/CR7) . . . ."></textarea>
+                                <div class="demo-console-actions">
+                                    <span class="demo-hint"><kbd>Enter</kbd> to parse</span>
+                                    <button type="button" class="demo-parse" id="demo-btn">
+                                        <i class="play icon"></i>parse
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="visual-chip-row">
+                                <span>😵‍💫💢 Confusing</span>
+                                <span>🫤❓ Inconsistent</span>
+                                <span>😭💸 Costly</span>
                             </div>
                         </div>
                     </div>
-                    <div class="field">
+                    <div class="column">
+                        <span class="demo-flow-arrow" aria-hidden="true"><i class="arrow right icon"></i></span>
+                        <div class="demo-console">
+                            <div class="visual-bar">
+                                <span class="visual-dots"><i></i><i></i><i></i></span>
+                                <span>ua-parser.js</span>
+                                <span class="visual-live"><i></i> user-agent parsed</span>
+                            </div>
+                            <div class="demo-console-body">
+                                <div class="visual-label visual-output-label">
+                                    <span>Identified by UAParser.js</span>
+                                    <span>output</span>
+                                </div>
+                                <pre id="ua-result-wrap" class="demo-fade is-updating"><code id="ua-result" class="language-json"></code></pre>
+                            </div>
+                            <div class="visual-chip-row">
+                                <span>🙂✨ Concise</span>
+                                <span>🙂💡 Insightful</span>
+                                <span>🙂💰 Cost-efficient</span>
+                            </div>
+                        </div>
                     </div>
-                </form>
+                </div>
+
+                <div class="ui horizontal divider">
+                    DETECTION RESULT
+                </div>
+                <div id="demo-result" class="is-updating" aria-live="polite">
+                    <div class="ui three stackable cards">
+                        <div class="ui card demo-tile">
+                            <div class="content">
+                                <img alt="detected browser icon" class="right floated mini ui image" id="browser-img" src="">
+                                <div class="meta"><i class="compass outline icon"></i>Browser</div>
+                                <div class="description demo-tile-value" id="browser-txt"></div>
+                            </div>
+                        </div>
+                        <div class="ui card demo-tile">
+                            <div class="content">
+                                <img alt="detected os icon" class="right floated mini ui image" id="os-img" src="">
+                                <div class="meta"><i class="windows icon"></i>OS</div>
+                                <div class="description demo-tile-value" id="os-txt"></div>
+                            </div>
+                        </div>
+                        <div class="ui card demo-tile">
+                            <div class="content">
+                                <img alt="detected cpu icon" class="right floated mini ui image" id="cpu-img" src="">
+                                <div class="meta"><i class="microchip icon"></i>CPU Architecture</div>
+                                <div class="description demo-tile-value" id="cpu-txt"></div>
+                            </div>
+                        </div>
+                        <div class="ui card demo-tile">
+                            <div class="content">
+                                <div class="meta"><i class="cog icon"></i>Engine</div>
+                                <div class="description demo-tile-value" id="engine-txt"></div>
+                            </div>
+                        </div>
+                        <div class="ui card demo-tile">
+                            <div class="content">
+                                <img alt="detected device type icon" class="right floated mini ui image" id="type-img" src="">
+                                <div class="meta"><i class="tv icon"></i>Device Type</div>
+                                <div class="description demo-tile-value" id="type-txt"></div>
+                            </div>
+                        </div>
+                        <div class="ui card demo-tile">
+                            <div class="content">
+                                <img alt="detected device vendor icon" class="right floated mini ui image" id="device-img" src="">
+                                <div class="meta"><i class="mobile alternate icon"></i>Device Vendor &amp; Model</div>
+                                <div class="description demo-tile-value" id="device-txt"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ui four doubling cards">
+                        <div class="ui card demo-tile">
+                            <div class="content">
+                                <div class="meta"><i class="globe icon"></i>Category</div>
+                                <div class="description demo-tile-value" id="category-txt"></div>
+                            </div>
+                        </div>
+                        <div class="ui card demo-tile">
+                            <div class="content">
+                                <div class="meta"><i class="chrome icon"></i>isChromeFamily()</div>
+                                <div class="description demo-tile-value" id="ischrome-txt"></div>
+                            </div>
+                        </div>
+                        <div class="ui card demo-tile">
+                            <div class="content">
+                                <div class="meta"><i class="user secret icon"></i>isBot()</div>
+                                <div class="description demo-tile-value" id="isbot-txt"></div>
+                            </div>
+                        </div>
+                        <div class="ui card demo-tile">
+                            <div class="content">
+                                <div class="meta"><i class="bug icon"></i>isAICrawler()</div>
+                                <div class="description demo-tile-value" id="isaibot-txt"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div id="gpu-divider" class="ui horizontal divider">
                 DETECT GPU FROM WEBGL DATA (EXPERIMENTAL FEATURE)
