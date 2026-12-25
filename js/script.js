@@ -196,9 +196,9 @@ $(document)
         var $status = $('#hero-status');
         var $source = $('#hero-source');
         var $transform = $('#hero-transform');
-        var paused = false, hovered = false, offscreen = false;
-        var syncPaused = function () {
-            paused = hovered || offscreen;
+        var paused = false;
+        var setPaused = function (value) {
+            paused = value;
             $visual.toggleClass('is-paused', paused);
         };
 
@@ -268,7 +268,7 @@ $(document)
             return;
         }
 
-        // Pause-aware timer: only advances while the hero is visible and not hovered
+        // Pause-aware timer: only advances while the hero is on screen
         var heroWait = function (ms, onProgress) {
             return new Promise(function (resolve) {
                 var elapsed = 0, last = performance.now();
@@ -330,15 +330,9 @@ $(document)
             }
         };
 
-        $visual.on('mouseenter', function () {
-            hovered = true; syncPaused();
-        }).on('mouseleave', function () {
-            hovered = false; syncPaused();
-        });
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(function (entries) {
-                offscreen = !entries[0].isIntersecting;
-                syncPaused();
+                setPaused(!entries[0].isIntersecting);
             }).observe($visual.get(0));
         }
         play();
