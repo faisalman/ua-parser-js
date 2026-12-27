@@ -147,6 +147,7 @@ const BrowserName = Object.freeze({
     SAILFISH: 'Sailfish Browser',
     SAMSUNG: 'Samsung Internet',
     SEAMONKEY: 'SeaMonkey',
+    SHRUON: 'ShruonBrowser',
     SILK: 'Silk',
     SKYFIRE: 'Skyfire',
     SLEIPNIR: 'Sleipnir',
